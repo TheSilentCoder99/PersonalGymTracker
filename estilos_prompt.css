@@ -107,6 +107,41 @@ a[href="index.html"]:hover {
   border: 1px solid #2c2c2c;
 }
 
+/* ==================== ENLACES A ASISTENTES IA ==================== */
+.enlaces-ia {
+  background-color: #121212;
+  border: 1px solid #2c2c2c;
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.lista-enlaces-ia {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.lista-enlaces-ia a {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: #00e676;
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lista-enlaces-ia a:hover,
+.lista-enlaces-ia a:focus-visible {
+  background-color: #222;
+  border-color: #00e676;
+  outline: none;
+}
+
 /* ==================== SELECTOR DE ENTRENAMIENTO ==================== */
 .selector-entreno {
   background-color: #121212;
@@ -303,6 +338,10 @@ a[href="#arriba"]:hover {
   }
   
   .instrucciones {
+    padding: 1rem;
+  }
+
+  .enlaces-ia {
     padding: 1rem;
   }
   

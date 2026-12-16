@@ -89,6 +89,40 @@ a[href="index.html"]:hover {
   padding-right: 2rem;
 }
 
+.titulo-entrenamiento,
+.nombre-ejercicio {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+
+.titulo-entrenamiento:focus,
+.nombre-ejercicio:focus {
+  outline: none;
+  background-color: #1a1a1a;
+  border-color: #00e676;
+}
+
+.nombre-ejercicio {
+  display: block;
+  padding-right: 2rem;
+  margin-bottom: 0.5rem;
+  color: #eeeeee;
+  background-color: #1a1a1a;
+  border-color: #333;
+  font-weight: normal;
+}
+
+.nombre-ejercicio option {
+  color: white;
+  background-color: #1a1a1a;
+}
+
 /* Fecha del entrenamiento */
 .entrenamiento > p {
   color: #bbbbbb;
@@ -323,7 +357,8 @@ a[href="index.html"]:hover {
 }
 
 /* ==================== BOTÓN GUARDAR COMO PLANTILLA ==================== */
-.guardar-como-plantilla {
+.guardar-como-plantilla,
+.duplicar-entrenamiento {
   background-color: rgb(13, 115, 69);
   border: 1px solid #333;
   color: white;
@@ -337,13 +372,15 @@ a[href="index.html"]:hover {
   margin-right: 0.5rem;
 }
 
-.guardar-como-plantilla:hover {
+.guardar-como-plantilla:hover,
+.duplicar-entrenamiento:hover {
   background-color: #2a2a2a;
   border-color: #00e676;
   color: #00e676;
 }
 
-.guardar-como-plantilla:active {
+.guardar-como-plantilla:active,
+.duplicar-entrenamiento:active {
   transform: scale(0.98);
 }
 

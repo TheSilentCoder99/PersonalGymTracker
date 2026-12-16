@@ -15,6 +15,15 @@ async function guardarNota(idEntrenamiento, nota) {
     await guardarEntrenamiento(entreno_actual);
 }
 
+function escaparTextoHtml(texto) {
+    return String(texto ?? '').replace(/[&<>"']/g, caracter => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[caracter]);
+}
 
 async function pintarEntrenamientos() {
 
@@ -22,6 +31,11 @@ async function pintarEntrenamientos() {
 
     // GUARDO TODOS LOS ENTRENAMIENTOS
     let All_entrenamientos = await obtenerEntrenamientos();
+    const nombresCatalogo = [...new Set(
+        EjerciciosTotales
+            .map(ejercicio => ejercicio.nombre)
+            .filter(nombre => typeof nombre === 'string' && nombre.trim())
+    )];
 
     // DE CADA ENTRENAMIENTO, PINTO SU HTML EN EL DIV QUE LOS CONTIENE
     All_entrenamientos.forEach(este_entreno => {
@@ -38,11 +52,23 @@ async function pintarEntrenamientos() {
         <li>${serie.kg}kg - ${serie.reps} reps</li>
     `;
             });
+            const nombresDisponibles = nombresCatalogo.includes(ejercicio.nombre)
+                ? nombresCatalogo
+                : [ejercicio.nombre, ...nombresCatalogo];
+            const opcionesNombre = nombresDisponibles.map(nombre => `
+                <option value="${escaparTextoHtml(nombre)}"${nombre === ejercicio.nombre ? ' selected' : ''}>
+                    ${escaparTextoHtml(nombre)}
+                </option>
+            `).join('');
+
             // CONSTRUYO EL HTML QUE SE MOSTRARÁ FINALMENTE AL USUARIO ACCEDIENDO AL NOMBRE DEL EJERCICIO (PRIMER FOR-EACH HIJO) Y AÑADIENDO EL HTML CONSTRUIDO DE SERIES(EN EL FOR-EACH NIETO)
             htmlEjercicios += `
     <li>
         <button class="borrar-ejercicio" data-id="${ejercicio.id}" data-entreno="${este_entreno.id}">x</button>
-        ${ejercicio.nombre}
+        <select class="nombre-ejercicio" aria-label="Nombre del ejercicio"
+            data-id="${ejercicio.id}" data-entreno="${este_entreno.id}" required>
+            ${opcionesNombre}
+        </select>
         <ol>${htmlSeries}</ol>
     </li>`;
 
@@ -56,11 +82,17 @@ async function pintarEntrenamientos() {
                 Guardar como rutina de entrenamiento.
                 </button>
 
+            <button type="button" class="duplicar-entrenamiento" data-id="${este_entreno.id}">
+            Duplicar
+            </button>
+
                 <button class="borrar-entrenamiento" data-id="${este_entreno.id}">
                 x
                 </button>
 
-                <h3>${este_entreno.nombre}</h3>
+            <h3><input type="text" class="titulo-entrenamiento" aria-label="Título del entrenamiento"
+                data-id="${este_entreno.id}" value="${escaparTextoHtml(este_entreno.nombre)}"
+                maxlength="80" required></h3>
                 <p>${este_entreno.fecha}</p>
 
                 <button class="add-ejercicio" data-id="${este_entreno.id}">
@@ -103,6 +135,105 @@ async function pintarEntrenamientos() {
     // PINTO LOS ENTRENAMIENTOS EN EL HTML
     const contenedor_entrenos = document.getElementById('All-entrenos');
     contenedor_entrenos.innerHTML = htmlEntrenos;
+
+    const camposTitulo = contenedor_entrenos.querySelectorAll('.titulo-entrenamiento');
+    camposTitulo.forEach(campo => {
+        campo.addEventListener('input', () => campo.setCustomValidity(''));
+        campo.addEventListener('change', async () => {
+            const nombre = campo.value.trim();
+            campo.setCustomValidity(nombre ? '' : 'El título no puede estar vacío.');
+            if (!campo.checkValidity()) {
+                campo.reportValidity();
+                return;
+            }
+
+            const entrenamiento = await ObtenerEntreno(Number(campo.dataset.id));
+            entrenamiento.nombre = nombre;
+            await guardarEntrenamiento(entrenamiento);
+            campo.value = nombre;
+        });
+    });
+
+    const camposNombreEjercicio = contenedor_entrenos.querySelectorAll('.nombre-ejercicio');
+    camposNombreEjercicio.forEach(campo => {
+        campo.addEventListener('change', async () => {
+            const nombre = campo.value;
+            if (!nombre) {
+                return;
+            }
+
+            const entrenamiento = await ObtenerEntreno(Number(campo.dataset.entreno));
+            const ejercicio = entrenamiento.ejercicios.find(
+                item => item.id === Number(campo.dataset.id)
+            );
+            if (!ejercicio) {
+                return;
+            }
+
+            ejercicio.nombre = nombre;
+            await guardarEntrenamiento(entrenamiento);
+        });
+    });
+
+    const botones_duplicar = contenedor_entrenos.querySelectorAll('.duplicar-entrenamiento');
+    botones_duplicar.forEach(boton_duplicar => {
+        boton_duplicar.addEventListener('click', async () => {
+            const entrenamientoOriginal = await ObtenerEntreno(Number(boton_duplicar.dataset.id));
+            const tarjeta = boton_duplicar.closest('.entrenamiento');
+            const nombreVisible = tarjeta.querySelector('.titulo-entrenamiento').value.trim();
+            if (nombreVisible) {
+                entrenamientoOriginal.nombre = nombreVisible;
+            }
+            entrenamientoOriginal.nota = tarjeta.querySelector('.nota_ejercicio p').textContent;
+
+            tarjeta.querySelectorAll('.nombre-ejercicio').forEach(campo => {
+                const nombre = campo.value.trim();
+                const ejercicio = entrenamientoOriginal.ejercicios.find(
+                    item => item.id === Number(campo.dataset.id)
+                );
+                if (ejercicio && nombre) {
+                    ejercicio.nombre = nombre;
+                }
+            });
+
+            const entrenamientos = await obtenerEntrenamientos();
+            const idsEntrenamientos = new Set(entrenamientos.map(entrenamiento => entrenamiento.id));
+            const idsEjercicios = new Set(
+                entrenamientos.flatMap(entrenamiento =>
+                    entrenamiento.ejercicios.map(ejercicio => ejercicio.id)
+                )
+            );
+
+            let idCopia = Date.now();
+            while (idsEntrenamientos.has(idCopia)) {
+                idCopia += 1;
+            }
+
+            let siguienteIdEjercicio = idCopia + 1;
+            const copia = {
+                ...entrenamientoOriginal,
+                id: idCopia,
+                nombre: `${entrenamientoOriginal.nombre} (copia)`,
+                ejercicios: entrenamientoOriginal.ejercicios.map(ejercicio => {
+                    while (idsEjercicios.has(siguienteIdEjercicio)) {
+                        siguienteIdEjercicio += 1;
+                    }
+
+                    const ejercicioCopia = {
+                        ...ejercicio,
+                        id: siguienteIdEjercicio,
+                        series: ejercicio.series.map(serie => ({ ...serie }))
+                    };
+                    idsEjercicios.add(siguienteIdEjercicio);
+                    siguienteIdEjercicio += 1;
+                    return ejercicioCopia;
+                })
+            };
+
+            await guardarEntrenamiento(copia);
+            await pintarEntrenamientos();
+        });
+    });
 
     const botones_add_notas = document.querySelectorAll('.add_notas');
     botones_add_notas.forEach(boton_nota => {
