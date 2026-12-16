@@ -82,11 +82,15 @@ async function pintarEntrenamientos() {
                 x
             </button>
 
-            <h3><input type="text" class="titulo-entrenamiento" aria-label="Título del entrenamiento"
-                data-id="${este_entreno.id}" value="${escaparTextoHtml(este_entreno.nombre)}"
-                maxlength="80" required></h3>
+            <h3 class="encabezado-entrenamiento">
+                <input type="text" class="titulo-entrenamiento" aria-label="Título del entrenamiento"
+                    data-id="${este_entreno.id}" value="${escaparTextoHtml(este_entreno.nombre)}"
+                    maxlength="80" required>
+                <button type="button" class="mostrar_ocultar_entrenamiento"
+                    aria-expanded="false" aria-label="Mostrar entrenamiento"></button>
+            </h3>
 
-            <div class="contenido-entrenamiento">
+            <div class="contenido-entrenamiento oculto">
             <button type="button" class="guardar-como-plantilla" data-id="${este_entreno.id}">
                 Guardar como rutina de entrenamiento.
                 </button>
@@ -104,11 +108,7 @@ async function pintarEntrenamientos() {
                 <div class="formulario_ejercicios oculto">
                 </div>
 
-                <button class="mostrar_ocultar">
-                 Ejercicios
-                </button>
-
-                <div class="mostrar_ejercicios oculto">
+                <div class="mostrar_ejercicios">
                     <ul>${htmlEjercicios}</ul>
                     </div>
                     
@@ -472,12 +472,18 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
         });
     });
 
-    // BOTÓN PARA MOSTRAR U OCULTAR LOS EJERCICIOS
-    const botones_mostrar_ejercicios = document.querySelectorAll('.mostrar_ocultar');
-    botones_mostrar_ejercicios.forEach(boton_mostrar => {
+    // Desplegable del entrenamiento, con el mismo comportamiento que las rutinas
+    const botones_mostrar_entrenamiento = document.querySelectorAll('.mostrar_ocultar_entrenamiento');
+    botones_mostrar_entrenamiento.forEach(boton_mostrar => {
         boton_mostrar.addEventListener('click', () => {
-            const contenedor_a_ocultar = boton_mostrar.nextElementSibling;
-            contenedor_a_ocultar.classList.toggle('oculto');
+            const contenido = boton_mostrar.closest('.entrenamiento')
+                .querySelector(':scope > .contenido-entrenamiento');
+            const estaOculto = contenido.classList.toggle('oculto');
+            boton_mostrar.setAttribute('aria-expanded', String(!estaOculto));
+            boton_mostrar.setAttribute(
+                'aria-label',
+                estaOculto ? 'Mostrar entrenamiento' : 'Ocultar entrenamiento'
+            );
         });
     });
 
