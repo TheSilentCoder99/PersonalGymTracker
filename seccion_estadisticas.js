@@ -208,25 +208,23 @@ function crearRangoSemana(inicio) {
     return `${formatearFecha(fechaInicio)} – ${formatearFecha(fechaFin)}`;
 }
 
-function obtenerSemanasEjercicio(entrenamientos, nombreEjercicio) {
+function obtenerSemanasEjercicio(historial, nombreEjercicio) {
     const registros = [];
 
-    entrenamientos.forEach(entrenamiento => {
-        entrenamiento.ejercicios.forEach(ejercicio => {
-            if (ejercicio.nombre !== nombreEjercicio) {
-                return;
-            }
+    historial.forEach(registro => {
+        if (registro.nombreEjercicio !== nombreEjercicio) {
+            return;
+        }
 
-            ejercicio.series.forEach(serie => {
-                const serieValida = obtenerSerieValida(serie);
-                if (serieValida) {
-                    registros.push({
-                        fecha: entrenamiento.fechaDate,
-                        kg: serieValida.kg,
-                        reps: serieValida.reps
-                    });
-                }
-            });
+        registro.series.forEach(serie => {
+            const serieValida = obtenerSerieValida(serie);
+            if (serieValida) {
+                registros.push({
+                    fecha: registro.fechaDate,
+                    kg: serieValida.kg,
+                    reps: serieValida.reps
+                });
+            }
         });
     });
 
@@ -285,8 +283,8 @@ function obtenerSemanasEjercicio(entrenamientos, nombreEjercicio) {
     return { record, semanas };
 }
 
-function renderizarEstadisticasEjercicio(entrenamientos, nombreEjercicio, contenedor) {
-    const resultado = obtenerSemanasEjercicio(entrenamientos, nombreEjercicio);
+function renderizarEstadisticasEjercicio(historial, nombreEjercicio, contenedor) {
+    const resultado = obtenerSemanasEjercicio(historial, nombreEjercicio);
 
     if (!resultado) {
         contenedor.innerHTML = '<p>No hay registros fechados para este ejercicio.</p>';
@@ -344,41 +342,41 @@ function renderizarEstadisticasEjercicio(entrenamientos, nombreEjercicio, conten
     `;
 }
 
-function renderizarResumenGeneral(entrenamientos, contenedor) {
+function renderizarResumenGeneral(historial, contenedor) {
     let pesoMaximo = null;
     let volumenAcumulado = 0;
-    let totalEjercicios = 0;
     let totalSeries = 0;
 
-    entrenamientos.forEach(entrenamiento => {
-        entrenamiento.ejercicios.forEach(ejercicio => {
-            totalEjercicios += 1;
-            ejercicio.series.forEach(serie => {
-                const serieValida = obtenerSerieValida(serie);
-                if (!serieValida) {
-                    return;
-                }
+    historial.forEach(registro => {
+        registro.series.forEach(serie => {
+            const serieValida = obtenerSerieValida(serie);
+            if (!serieValida) {
+                return;
+            }
 
-                pesoMaximo = pesoMaximo === null
-                    ? serieValida.kg
-                    : Math.max(pesoMaximo, serieValida.kg);
-                volumenAcumulado += serieValida.kg * serieValida.reps;
-                totalSeries += 1;
-            });
+            pesoMaximo = pesoMaximo === null
+                ? serieValida.kg
+                : Math.max(pesoMaximo, serieValida.kg);
+            volumenAcumulado += serieValida.kg * serieValida.reps;
+            totalSeries += 1;
         });
     });
 
     if (!totalSeries) {
-        contenedor.innerHTML = '<p>No hay registros fechados con series para calcular estadísticas.</p>';
+        contenedor.innerHTML = '<p>No hay registros de historial con series para calcular estadísticas.</p>';
         return;
     }
+
+    const rutinasConCambios = new Set(
+        historial.map(registro => JSON.stringify([registro.idRutina, registro.fecha]))
+    );
 
     contenedor.innerHTML = `
         <ol>
             <li>Peso máximo registrado: <span class="num">${formatearNumero(pesoMaximo)} kg</span></li>
             <li>Volumen acumulado (kg × repeticiones): <span class="num">${formatearNumero(volumenAcumulado)} kg×reps</span></li>
-            <li>Entrenamientos con fecha: <span class="num">${entrenamientos.length}</span></li>
-            <li>Ejercicios registrados: <span class="num">${totalEjercicios}</span></li>
+            <li>Días de rutina con cambios: <span class="num">${rutinasConCambios.size}</span></li>
+            <li>Registros de ejercicio: <span class="num">${historial.length}</span></li>
             <li>Series registradas: <span class="num">${totalSeries}</span></li>
         </ol>
     `;
@@ -386,45 +384,11 @@ function renderizarResumenGeneral(entrenamientos, contenedor) {
 
 window.onload = async function () {
     await inicializarBaseDeDatos();
-    await cargarEjercicios();
-
-    const entrenamientos = await obtenerEntrenamientos();
-    const entrenamientosFechados = entrenamientos
-        .map(entrenamiento => ({
-            ...entrenamiento,
-            fechaDate: parsearFecha(entrenamiento.fecha)
-        }))
-        .filter(entrenamiento => entrenamiento.fechaDate)
-        .sort((a, b) => a.fechaDate - b.fechaDate);
-
-    const nombresEjercicios = new Set(
-        EjerciciosTotales
-            .map(ejercicio => ejercicio.nombre)
-            .filter(nombre => typeof nombre === 'string' && nombre.trim())
-    );
-    entrenamientos.forEach(entrenamiento => {
-        entrenamiento.ejercicios.forEach(ejercicio => {
-            if (typeof ejercicio.nombre === 'string' && ejercicio.nombre.trim()) {
-                nombresEjercicios.add(ejercicio.nombre);
-            }
-        });
-    });
 
     const selectorEjercicio = document.getElementById('selector-ejercicio');
     const estadisticasEjercicio = document.getElementById('estadisticas-ejercicio');
     const estadisticasGenerales = document.getElementById('estadisticas-generales');
-    const nombresOrdenados = [...nombresEjercicios].sort((a, b) => a.localeCompare(b, 'es'));
-
-    selectorEjercicio.replaceChildren(new Option('-- Selecciona un ejercicio --', ''));
-    nombresOrdenados.forEach(nombre => {
-        selectorEjercicio.add(new Option(nombre, nombre));
-    });
-
-    if (nombresOrdenados.length) {
-        selectorEjercicio.value = nombresOrdenados[0];
-    } else {
-        selectorEjercicio.disabled = true;
-    }
+    let historialFechado = [];
 
     const actualizarEstadisticasEjercicio = () => {
         if (!selectorEjercicio.value) {
@@ -433,13 +397,57 @@ window.onload = async function () {
         }
 
         renderizarEstadisticasEjercicio(
-            entrenamientosFechados,
+            historialFechado,
             selectorEjercicio.value,
             estadisticasEjercicio
         );
     };
 
+    const recargarEstadisticas = async () => {
+        const seleccionActual = selectorEjercicio.value;
+        historialFechado = (await obtenerHistorial())
+            .map(registro => ({
+                ...registro,
+                fechaDate: parsearFecha(registro.fecha)
+            }))
+            .filter(registro => registro.fechaDate)
+            .sort((a, b) => a.fechaDate - b.fechaDate);
+
+        const nombresOrdenados = [...new Set(
+            historialFechado
+                .map(registro => registro.nombreEjercicio)
+                .filter(nombre => typeof nombre === 'string' && nombre.trim())
+        )].sort((a, b) => a.localeCompare(b, 'es'));
+
+        selectorEjercicio.replaceChildren(
+            new Option(
+                nombresOrdenados.length
+                    ? '-- Selecciona un ejercicio --'
+                    : 'No hay ejercicios en el historial',
+                ''
+            )
+        );
+        nombresOrdenados.forEach(nombre => {
+            selectorEjercicio.add(new Option(nombre, nombre));
+        });
+        selectorEjercicio.disabled = nombresOrdenados.length === 0;
+        selectorEjercicio.value = nombresOrdenados.includes(seleccionActual)
+            ? seleccionActual
+            : (nombresOrdenados[0] || '');
+
+        actualizarEstadisticasEjercicio();
+        renderizarResumenGeneral(historialFechado, estadisticasGenerales);
+    };
+
     selectorEjercicio.addEventListener('change', actualizarEstadisticasEjercicio);
-    actualizarEstadisticasEjercicio();
-    renderizarResumenGeneral(entrenamientosFechados, estadisticasGenerales);
+    if (typeof BroadcastChannel !== 'undefined') {
+        const canalHistorial = new BroadcastChannel('gymtracker-historial');
+        canalHistorial.addEventListener('message', evento => {
+            if (evento.data?.tipo === 'historial-actualizado') {
+                recargarEstadisticas();
+            }
+        });
+    }
+
+    await recargarEstadisticas();
 };

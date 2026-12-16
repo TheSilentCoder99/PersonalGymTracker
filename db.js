@@ -1,27 +1,92 @@
 let conexion;
 
+const CANAL_HISTORIAL = 'gymtracker-historial';
+
+function fechaLocalISO() {
+    const hoy = new Date();
+    const year = hoy.getFullYear();
+    const month = String(hoy.getMonth() + 1).padStart(2, '0');
+    const day = String(hoy.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+function agruparEjerciciosPorNombre(ejercicios = []) {
+    const grupos = new Map();
+
+    ejercicios.forEach(ejercicio => {
+        const nombre = typeof ejercicio.nombre === 'string' ? ejercicio.nombre.trim() : '';
+        if (!nombre) {
+            return;
+        }
+
+        const series = Array.isArray(ejercicio.series)
+            ? ejercicio.series.map(serie => ({
+                kg: Number(serie.kg),
+                reps: Number(serie.reps)
+            }))
+            : [];
+        grupos.set(nombre, [...(grupos.get(nombre) || []), ...series]);
+    });
+
+    return grupos;
+}
+
+function crearRegistroHistorial(idRutina, nombreEjercicio, fecha, series) {
+    return {
+        id: JSON.stringify([idRutina, nombreEjercicio, fecha]),
+        idRutina,
+        nombreEjercicio,
+        fecha,
+        series: series.map(serie => ({ kg: serie.kg, reps: serie.reps }))
+    };
+}
+
 function inicializarBaseDeDatos() {
     return new Promise((resolve, reject) => {
 
-        const request = indexedDB.open("gymtracker", 9);
+        const request = indexedDB.open("gymtracker", 10);
 
         request.onupgradeneeded = (e) => {
             const db = e.target.result;
+            const transaccion = e.target.transaction;
 
-            
-    if (!db.objectStoreNames.contains("entrenamientos")) {
-        db.createObjectStore("entrenamientos", { keyPath: "id" });
-    }
+            if (!db.objectStoreNames.contains("entrenamientos")) {
+                db.createObjectStore("entrenamientos", { keyPath: "id" });
+            }
 
-    if (!db.objectStoreNames.contains("ejercicios")) {
-        db.createObjectStore("ejercicios", { keyPath: "id" });
-    }
+            if (!db.objectStoreNames.contains("ejercicios")) {
+                db.createObjectStore("ejercicios", { keyPath: "id" });
+            }
 
-        if (!db.objectStoreNames.contains("plantillas")) {
-        db.createObjectStore("plantillas", { keyPath: "id" });
-    }
+            if (!db.objectStoreNames.contains("plantillas")) {
+                db.createObjectStore("plantillas", { keyPath: "id" });
+            }
 
+            const crearHistorial = !db.objectStoreNames.contains("historial");
+            const historial = crearHistorial
+                ? db.createObjectStore("historial", { keyPath: "id" })
+                : transaccion.objectStore("historial");
 
+            if (crearHistorial) {
+                const solicitudEntrenamientos = transaccion
+                    .objectStore("entrenamientos")
+                    .getAll();
+
+                solicitudEntrenamientos.onsuccess = () => {
+                    const fechaMigracion = fechaLocalISO();
+                    solicitudEntrenamientos.result.forEach(entrenamiento => {
+                        agruparEjerciciosPorNombre(entrenamiento.ejercicios)
+                            .forEach((series, nombreEjercicio) => {
+                                historial.put(crearRegistroHistorial(
+                                    entrenamiento.id,
+                                    nombreEjercicio,
+                                    fechaMigracion,
+                                    series
+                                ));
+                            });
+                    });
+                };
+            }
         };
 
         request.onsuccess = (e) => {
@@ -36,18 +101,60 @@ function inicializarBaseDeDatos() {
 // SIEMPRE ES INICIAR - CONECTAR - EJECUTAR - DEVOLVER
 function guardarEntrenamiento(entrenamiento) {
     return new Promise((resolve, reject) => {
+        const transaccion = conexion.transaction(
+            ["entrenamientos", "historial"],
+            "readwrite"
+        );
+        const tablaEntrenamientos = transaccion.objectStore("entrenamientos");
+        const tablaHistorial = transaccion.objectStore("historial");
+        const solicitudAnterior = tablaEntrenamientos.get(entrenamiento.id);
+        let registrosNuevos = 0;
 
-        // INICIO UNA TRANSACCIÓN DE LECTURA Y ESCRITURA EN LA "TABLA" ENTRENAMIENTOS
-        const transaccion_en_DB = conexion.transaction("entrenamientos", "readwrite");
+        solicitudAnterior.onsuccess = () => {
+            const anterior = solicitudAnterior.result;
+            const seriesAnteriores = agruparEjerciciosPorNombre(anterior?.ejercicios);
+            const seriesActuales = agruparEjerciciosPorNombre(entrenamiento.ejercicios);
+            const fecha = fechaLocalISO();
 
-        // ME CONECTO A LA TABLA ENTRENAMIENTOS
-        const tabla_entrenamientos = transaccion_en_DB.objectStore("entrenamientos");
+            seriesActuales.forEach((series, nombreEjercicio) => {
+                const previas = seriesAnteriores.get(nombreEjercicio);
+                const cambiaron = !previas ||
+                    previas.length !== series.length ||
+                    series.some((serie, indice) =>
+                        serie.kg !== previas[indice].kg ||
+                        serie.reps !== previas[indice].reps
+                    );
 
-        // METO EL NUEVO ENTRENAMIENTO EN LA TABLA ENTRENAMIENTOS
-        const request = tabla_entrenamientos.put(entrenamiento);
+                if (!cambiaron) {
+                    return;
+                }
 
-        request.onsuccess = () => resolve();
-        request.onerror = (e) => reject(e.target.error);
+                tablaHistorial.put(crearRegistroHistorial(
+                    entrenamiento.id,
+                    nombreEjercicio,
+                    fecha,
+                    series
+                ));
+                registrosNuevos += 1;
+            });
+
+            tablaEntrenamientos.put(entrenamiento);
+        };
+
+        transaccion.oncomplete = () => {
+            resolve();
+            if (registrosNuevos > 0 && typeof BroadcastChannel !== 'undefined') {
+                const canal = new BroadcastChannel(CANAL_HISTORIAL);
+                canal.postMessage({ tipo: 'historial-actualizado' });
+                canal.close();
+            }
+        };
+        transaccion.onerror = () => reject(
+            transaccion.error || new Error('No se pudo guardar el entrenamiento y su historial.')
+        );
+        transaccion.onabort = () => reject(
+            transaccion.error || new Error('Se canceló el guardado del entrenamiento y su historial.')
+        );
     });
 }
 
@@ -66,6 +173,16 @@ function obtenerEntrenamientos() {
 
         request.onsuccess = () => resolve(request.result);
         request.onerror = (e) => reject(e.target.error);
+    });
+}
+
+function obtenerHistorial() {
+    return new Promise((resolve, reject) => {
+        const transaccion = conexion.transaction("historial", "readonly");
+        const solicitud = transaccion.objectStore("historial").getAll();
+
+        solicitud.onsuccess = () => resolve(solicitud.result);
+        solicitud.onerror = (evento) => reject(evento.target.error);
     });
 }
 
