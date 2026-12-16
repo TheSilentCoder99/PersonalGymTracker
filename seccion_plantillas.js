@@ -25,10 +25,10 @@ async function pintarPlantillas() {
             ejercicio.series.forEach((serie, indiceSerie) => {
                 htmlSeries += `
         <li>
-                <input type="number" min="0" step="0.5" value="${serie.kg}" class="kg-plantilla"
+                <input type="number" min="0" step="0.5" value="${serie.kg}" required class="kg-plantilla"
                 data-ejercicio="${indiceEjercicio}" data-serie="${indiceSerie}"> kg -   
                 
-                <input type="number" min="0" value="${serie.reps}" class="repes-plantilla"
+                <input type="number" min="1" max="100" step="1" value="${serie.reps}" required class="repes-plantilla"
                 data-ejercicio="${indiceEjercicio}" data-serie="${indiceSerie}"> reps
         </li>
     `;
@@ -69,7 +69,7 @@ async function pintarPlantillas() {
 
                         <div class="nota_ejercicio oculto">
                         
-                        <textArea class="nota_entreno"></textArea>
+                        <textArea class="nota_entreno" maxlength="1000"></textArea>
 
                         <div>
                         <p class="nota_ejercicio">${esta_plantilla.nota || ""}</p>
@@ -133,7 +133,12 @@ async function pintarPlantillas() {
             const inputs_kg = contenedor_plantilla.querySelectorAll('.kg-plantilla');
             const inputs_repes = contenedor_plantilla.querySelectorAll('.repes-plantilla');
 
-            
+            const campoInvalido = [...inputs_kg, ...inputs_repes].find(input => !input.checkValidity());
+            if (campoInvalido) {
+                campoInvalido.reportValidity();
+                return;
+            }
+
             inputs_kg.forEach(input => {
                 const indiceEjercicio = Number(input.dataset.ejercicio);
                 const indiceSerie = Number(input.dataset.serie);
@@ -160,7 +165,13 @@ async function pintarPlantillas() {
         botones_add_notas.forEach(boton_nota => {
         boton_nota.addEventListener('click', () => {
 
-            let nota = boton_nota.closest('.nota_ejercicio').querySelector('.nota_entreno').value;
+            const campoNota = boton_nota.closest('.nota_ejercicio').querySelector('.nota_entreno');
+            if (!campoNota.checkValidity()) {
+                campoNota.reportValidity();
+                return;
+            }
+
+            let nota = campoNota.value;
 
             let contenedor = boton_nota.closest('.nota_ejercicio');
 

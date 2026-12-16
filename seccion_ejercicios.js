@@ -185,25 +185,46 @@ div_add_ejercicio.classList.toggle('oculto');
 
 });
 
-let boton_guardar_ejercicio = document.getElementById('boton_guardar_ejercicio');
+const formulario_ejercicio = document.getElementById('formulario-ejercicio');
+document.getElementById('nombre_ejercicio').addEventListener('input', (event) => {
+    event.target.setCustomValidity('');
+});
+document.getElementById('musculo_ejercicio').addEventListener('input', (event) => {
+    event.target.setCustomValidity('');
+});
 
-boton_guardar_ejercicio.addEventListener('click',async()=>{
+formulario_ejercicio.addEventListener('submit', async (event) => {
+    event.preventDefault();
 
-   let input_nombre_nuevo = document.getElementById('nombre_ejercicio').value;
+    const campo_nombre = document.getElementById('nombre_ejercicio');
+    const campo_musculo = document.getElementById('musculo_ejercicio');
+    const campo_descripcion = document.getElementById('descripción_ejercicio');
+    const input_multimedia_nueva = document.getElementById('multimedia_ejercicio');
 
-   let input_musculo_nuevo = document.getElementById('musculo_ejercicio').value;
+    campo_nombre.setCustomValidity(
+        campo_nombre.value.trim() ? '' : 'El nombre del ejercicio no puede estar vacío.'
+    );
+    campo_musculo.setCustomValidity(
+        campo_musculo.value.trim() ? '' : 'El músculo no puede estar vacío.'
+    );
 
-      let input_descripcion_nueva = document.getElementById('descripción_ejercicio').value;
+    if (!formulario_ejercicio.checkValidity()) {
+        formulario_ejercicio.reportValidity();
+        return;
+    }
 
-      let input_multimedia_nueva = document.getElementById('multimedia_ejercicio');
+    const archivos = Array.from(input_multimedia_nueva.files);
+    const archivoNoEsImagen = archivos.find(archivo => !archivo.type.startsWith('image/'));
 
-      const archivos = Array.from(input_multimedia_nueva.files);
+    if (archivoNoEsImagen) {
+        alert('Selecciona únicamente archivos de imagen.');
+        input_multimedia_nueva.focus();
+        return;
+    }
 
-
-  if(input_nombre_nuevo === ''){
-    alert('El nombre del nuevo ejercicio no puede estar vacío.');
-    return;
-  };
+    const input_nombre_nuevo = campo_nombre.value.trim();
+    const input_musculo_nuevo = campo_musculo.value.trim();
+    const input_descripcion_nueva = campo_descripcion.value.trim();
 
 let este_ejercicio = {
     id: Date.now(),
@@ -213,16 +234,18 @@ let este_ejercicio = {
     imagenes: archivos
 };
 
-  await guardarEjercicio(este_ejercicio);
-  await cargarEjercicios();
-  pintarEjercicios();
+    await guardarEjercicio(este_ejercicio);
+    await cargarEjercicios();
+    pintarEjercicios();
 
-  document.getElementById('nombre_ejercicio').value = '';
-    document.getElementById('musculo_ejercicio').value = '';
-  document.getElementById('descripción_ejercicio').value = '';
-    document.getElementById('multimedia_ejercicio').value = '';
+    campo_nombre.value = '';
+    campo_musculo.value = '';
+    campo_descripcion.value = '';
+    input_multimedia_nueva.value = '';
+    campo_nombre.setCustomValidity('');
+    campo_musculo.setCustomValidity('');
 
-  alert('¡Ejercicio añadido!');
+    alert('¡Ejercicio añadido!');
 
 });
 

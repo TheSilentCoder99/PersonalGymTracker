@@ -84,7 +84,7 @@ async function pintarEntrenamientos() {
 
                         <div class="nota_ejercicio oculto">
                         
-                        <textArea class="nota_entreno"></textArea>
+                        <textArea class="nota_entreno" maxlength="1000"></textArea>
 
                         <div>
                         <p class="nota_ejercicio">${este_entreno.nota || ""}</p>
@@ -108,7 +108,13 @@ async function pintarEntrenamientos() {
     botones_add_notas.forEach(boton_nota => {
         boton_nota.addEventListener('click', () => {
 
-            let nota = boton_nota.closest('.nota_ejercicio').querySelector('.nota_entreno').value;
+            const campoNota = boton_nota.closest('.nota_ejercicio').querySelector('.nota_entreno');
+            if (!campoNota.checkValidity()) {
+                campoNota.reportValidity();
+                return;
+            }
+
+            let nota = campoNota.value;
 
             let contenedor = boton_nota.closest('.nota_ejercicio');
 
@@ -196,52 +202,43 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
 
                     <br>
 
-                    <button class="definir-series" data-id="${boton_add_ejercicio.dataset.id}">
-                        Definir series
-                    </button>
-
-                    <button class="guardar-ejercicio_definitivo" data-id="${boton_add_ejercicio.dataset.id}">
+                    <button type="button" class="guardar-ejercicio_definitivo" data-id="${boton_add_ejercicio.dataset.id}">
                         Guardar ejercicio ✅
                     </button>
 
                 </form>
             `;
 
+            const selector_series = contenedor_formulario_a_rellenar.querySelector('[name="series"]');
+            const contenedor_series = contenedor_formulario_a_rellenar.querySelector('.contenedor_series');
 
-            let boton_UI = contenedor_formulario_a_rellenar.querySelector('.definir-series');
+            const actualizarSeries = () => {
+                const valoresAnteriores = Array.from(
+                    contenedor_series.querySelectorAll('.serie-item'),
+                    serie => ({
+                        kg: serie.querySelector('.kg').value,
+                        reps: serie.querySelector('.repes').value
+                    })
+                );
+                const cantidadSeries = Number(selector_series.value);
 
+                contenedor_series.innerHTML = Array.from({ length: cantidadSeries }, (_, indice) => {
+                    const valores = valoresAnteriores[indice] || { kg: '1', reps: '1' };
 
-            boton_UI.addEventListener('click', async (event) => {
-
-                event.preventDefault();
-
-                let series = Number(document.getElementById('num_series').value);
-
-                let html_series_peso = "";
-
-                for (let i = 0; i < series; i++) {
-
-                    let num_series = i + 1;
-
-                    html_series_peso += `
-                        <li>
-                        Serie ${num_series}:
-                        <br>
-                        kg: <input type="number" min="1" value="1" class="kg">
-                        <br>
-                        reps:<input type="number" min="1" max="100" value="1" class="repes">
-                        </li>
+                    return `
+                        <div class="serie-item">
+                            Serie ${indice + 1}:
+                            <br>
+                            kg: <input type="number" min="0" step="0.5" value="${valores.kg}" required class="kg">
+                            <br>
+                            reps: <input type="number" min="1" max="100" step="1" value="${valores.reps}" required class="repes">
+                        </div>
                     `;
-                }
+                }).join('');
+            };
 
-
-                let div_series =
-                    contenedor_formulario_a_rellenar.querySelector('.contenedor_series');
-
-
-                div_series.innerHTML = html_series_peso;
-
-            });
+            selector_series.addEventListener('change', actualizarSeries);
+            actualizarSeries();
 
             let boton_guardar_definitivo = contenedor_formulario_a_rellenar.querySelector('.guardar-ejercicio_definitivo');
 
@@ -251,13 +248,30 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
                 event.preventDefault();
 
 
-                let nombre = document.getElementById('nombre_ejercicio').value;
+                let nombre = contenedor_formulario_a_rellenar.querySelector('[name="nombre_ejercicio"]').value;
 
 
                 const inputPeso = contenedor_formulario_a_rellenar.querySelectorAll('.kg');
 
                 const inputRepes = contenedor_formulario_a_rellenar.querySelectorAll('.repes');
+                const seriesSeleccionadas = Number(
+                    contenedor_formulario_a_rellenar.querySelector('[name="series"]').value
+                );
 
+                if (
+                    inputPeso.length === 0 ||
+                    inputPeso.length !== inputRepes.length ||
+                    inputPeso.length !== seriesSeleccionadas
+                ) {
+                    alert('Revisa el número de series seleccionado.');
+                    return;
+                }
+
+                const campoInvalido = [...inputPeso, ...inputRepes].find(input => !input.checkValidity());
+                if (campoInvalido) {
+                    campoInvalido.reportValidity();
+                    return;
+                }
 
                 let series = [];
 

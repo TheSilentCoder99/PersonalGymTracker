@@ -412,7 +412,7 @@ a[href="index.html"]:hover {
   margin: 0.5rem 0 0.5rem 0;
 }
 
-.contenedor_series li {
+.contenedor_series .serie-item {
   background-color: #121212;
   padding: 0.75rem;
   border-radius: 12px;
@@ -423,7 +423,7 @@ a[href="index.html"]:hover {
   animation: fadeIn 0.2s ease;
 }
 
-.contenedor_series li input[type="number"] {
+.contenedor_series .serie-item input[type="number"] {
   width: 80px;
   background-color: #1a1a1a;
   border: 1px solid #333;
@@ -435,30 +435,9 @@ a[href="index.html"]:hover {
   margin: 0.25rem 0;
 }
 
-.contenedor_series li input[type="number"]:focus {
+.contenedor_series .serie-item input[type="number"]:focus {
   outline: none;
   border-color: #00e676;
-}
-
-/* ==================== BOTONES DEL FORMULARIO ==================== */
-.definir-series {
-  background-color: #1f1f1f;
-  border: 1px solid #333;
-  color: white;
-  padding: 10px 10px;
-  font-size: 1rem; /* 16px */
-  font-weight: 500;
-  border-radius: 40px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  margin-right: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.definir-series:hover {
-  background-color: #2a2a2a;
-  border-color: #00e676;
-  color: #00e676;
 }
 
 .guardar-ejercicio_definitivo {
@@ -591,7 +570,7 @@ a[href="#arriba"]:hover {
     font-size: 1rem; /* 16px */
   }
   
-  .contenedor_series li input[type="number"] {
+  .contenedor_series .serie-item input[type="number"] {
     width: 60px;
     padding: 4px 8px;
     font-size: 1rem; /* 16px */
@@ -600,7 +579,6 @@ a[href="#arriba"]:hover {
   .add-ejercicio,
   .mostrar_ocultar,
   .boton_ver_notas,
-  .definir-series,
   .guardar-ejercicio_definitivo {
     padding: 6px 12px;
     font-size: 1rem; /* 16px */
