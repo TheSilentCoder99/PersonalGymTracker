@@ -324,6 +324,15 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
                         <option value="8">8</option>
                     </select>
 
+                    <div class="presets-series" role="group" aria-label="Configuraciones rápidas de series">
+                        <button type="button" class="preset-series" data-series="3" data-reps="10"
+                            aria-label="3 series de 10 repeticiones">3x10</button>
+                        <button type="button" class="preset-series" data-series="3" data-reps="8"
+                            aria-label="3 series de 8 repeticiones">3x8</button>
+                        <button type="button" class="preset-series" data-series="2" data-reps="10"
+                            aria-label="2 series de 10 repeticiones">2x10</button>
+                    </div>
+
                     <br>
                     <br>
 
@@ -343,7 +352,7 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
             const selector_series = contenedor_formulario_a_rellenar.querySelector('[name="series"]');
             const contenedor_series = contenedor_formulario_a_rellenar.querySelector('.contenedor_series');
 
-            const actualizarSeries = () => {
+            const actualizarSeries = (repeticionesPreset = null) => {
                 const valoresAnteriores = Array.from(
                     contenedor_series.querySelectorAll('.serie-item'),
                     serie => ({
@@ -355,6 +364,7 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
 
                 contenedor_series.innerHTML = Array.from({ length: cantidadSeries }, (_, indice) => {
                     const valores = valoresAnteriores[indice] || { kg: '1', reps: '1' };
+                    const repeticiones = repeticionesPreset ?? valores.reps;
 
                     return `
                         <div class="serie-item">
@@ -362,13 +372,19 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
                             <br>
                             kg: <input type="number" min="0" step="0.5" value="${valores.kg}" required class="kg">
                             <br>
-                            reps: <input type="number" min="1" max="100" step="1" value="${valores.reps}" required class="repes">
+                            reps: <input type="number" min="1" max="100" step="1" value="${repeticiones}" required class="repes">
                         </div>
                     `;
                 }).join('');
             };
 
-            selector_series.addEventListener('change', actualizarSeries);
+            selector_series.addEventListener('change', () => actualizarSeries());
+            contenedor_formulario_a_rellenar.querySelectorAll('.preset-series').forEach(boton => {
+                boton.addEventListener('click', () => {
+                    selector_series.value = boton.dataset.series;
+                    actualizarSeries(boton.dataset.reps);
+                });
+            });
             actualizarSeries();
 
             let boton_guardar_definitivo = contenedor_formulario_a_rellenar.querySelector('.guardar-ejercicio_definitivo');

@@ -441,6 +441,31 @@ a[href="index.html"]:hover {
   font-size: 1rem; /* 16px */
 }
 
+.presets-series {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.preset-series {
+  background-color: #1a1a1a;
+  border: 1px solid #00e676;
+  color: #00e676;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.preset-series:hover,
+.preset-series:focus-visible {
+  background-color: #00e676;
+  color: #0a0a0a;
+}
+
 /* ==================== CONTENEDOR DE SERIES ==================== */
 .contenedor_series {
   display: flex;
@@ -616,6 +641,7 @@ a[href="#arriba"]:hover {
   .add-ejercicio,
   .mostrar_ocultar,
   .boton_ver_notas,
+  .preset-series,
   .guardar-ejercicio_definitivo {
     padding: 6px 12px;
     font-size: 1rem; /* 16px */

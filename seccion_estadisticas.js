@@ -246,13 +246,11 @@ function obtenerSemanasEjercicio(historial, nombreEjercicio) {
         const claveSemana = formatearClaveFecha(inicioSemana);
         const agregado = agregados.get(claveSemana) || {
             volumen: 0,
-            repeticiones: 0,
-            series: 0
+            repeticiones: 0
         };
 
         agregado.volumen += registro.kg * registro.reps;
         agregado.repeticiones += registro.reps;
-        agregado.series += 1;
         agregados.set(claveSemana, agregado);
     });
 
@@ -266,14 +264,12 @@ function obtenerSemanasEjercicio(historial, nombreEjercicio) {
         const inicio = formatearClaveFecha(cursor);
         const agregado = agregados.get(inicio) || {
             volumen: 0,
-            repeticiones: 0,
-            series: 0
+            repeticiones: 0
         };
 
         semanas.push({
             inicio,
             volumen: agregado.volumen,
-            series: agregado.series,
             pesoMedio: agregado.repeticiones
                 ? agregado.volumen / agregado.repeticiones
                 : null
@@ -296,7 +292,6 @@ function renderizarEstadisticasEjercicio(historial, nombreEjercicio, contenedor)
         <tr>
             <th scope="row">${crearRangoSemana(semana.inicio)}</th>
             <td>${formatearNumero(semana.volumen)} kg×reps</td>
-            <td>${semana.series}</td>
             <td>${semana.pesoMedio === null ? '—' : `${formatearNumero(semana.pesoMedio)} kg`}</td>
         </tr>
     `).join('');
@@ -314,12 +309,6 @@ function renderizarEstadisticasEjercicio(historial, nombreEjercicio, contenedor)
             semanas.map(semana => semana.volumen),
             'kg×reps'
         )}
-        ${renderizarGraficaBarras(
-            'Series por semana',
-            semanas,
-            semanas.map(semana => semana.series),
-            'series'
-        )}
         ${renderizarGraficaLinea(
             'Peso medio semanal ponderado (kg)',
             semanas,
@@ -332,7 +321,6 @@ function renderizarEstadisticasEjercicio(historial, nombreEjercicio, contenedor)
                     <tr>
                         <th scope="col">Semana</th>
                         <th scope="col">Volumen</th>
-                        <th scope="col">Series</th>
                         <th scope="col">Peso medio</th>
                     </tr>
                 </thead>

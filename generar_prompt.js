@@ -31,7 +31,7 @@ function generarPrompt(plantilla) {
         });
     });
 
-    let prompt = `Dame retroalimentación y estadísticas detalladas sobre mi entrenamiento. Compáralo con entrenamientos anteriores que te haya pasado para obtener información sobre mi evolución.\n\n`;
+    let prompt = `Dame retroalimentación sobre mi entrenamiento en base al peso, número de repeticiones y aspectos de mejora en base a mi objetivo.\n\n`;
     prompt += `Entrenamiento: ${plantilla.nombre}\n`;
 
     // prompt += `Fecha: ${plantilla.fecha}\n`;
