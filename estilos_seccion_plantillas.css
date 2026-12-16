@@ -143,24 +143,20 @@ a[href="index.html"]:hover {
 .plantilla {
   background-color: #121212;
   border-radius: 20px;
-  padding: 1.2rem 1.5rem;
   border: 1px solid #2c2c2c;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   transition: border-color 0.2s ease;
   position: relative;
+  overflow: hidden;
 }
 
 .plantilla:hover {
   border-color: #00e676;
 }
 
-/* Título de la plantilla */
+/* Encabezado de la plantilla */
 .plantilla h3 {
-  color: #00e676;
-  font-size: 1.3rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  padding-right: 2rem;
+  margin: 0;
 }
 
 /* ==================== BOTÓN DE BORRAR PLANTILLA ==================== */
@@ -192,29 +188,41 @@ a[href="index.html"]:hover {
 
 /* ==================== BOTÓN MOSTRAR PLANTILLA ==================== */
 .mostrar_ocultar_plantilla {
-  background-color: #1f1f1f;
-  border: 1px solid #333;
-  color: white;
-  padding: 8px 16px;
-  font-size: 1rem;
-  font-weight: 500;
-  border-radius: 40px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1a1a1a;
+  border: none;
+  color: #00e676;
+  padding: 1rem 4rem 1rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-align: left;
   cursor: pointer;
   transition: all 0.2s ease;
-  margin-top: 0.5rem;
+}
+
+.mostrar_ocultar_plantilla::after {
+  content: "▾";
+  color: #00e676;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.mostrar_ocultar_plantilla[aria-expanded="true"]::after {
+  transform: rotate(180deg);
 }
 
 .mostrar_ocultar_plantilla:hover {
   background-color: #2a2a2a;
-  border-color: #00e676;
-  color: #00e676;
+  color: #00ff88;
 }
 
 /* ==================== CONTENIDO DE LA PLANTILLA ==================== */
 .contenido_plantilla {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid #2c2c2c;
+  padding: 1rem 1.5rem 1.5rem;
   animation: fadeIn 0.3s ease;
 }
 
@@ -353,12 +361,16 @@ a[href="index.html"]:hover {
   }
   
   .plantilla {
-    padding: 1rem;
+    padding: 0;
   }
   
-  .plantilla h3 {
-    font-size: 1.1rem;
-    padding-right: 2rem;
+  .mostrar_ocultar_plantilla {
+    padding: 0.75rem 3.5rem 0.75rem 1rem;
+    font-size: 1rem;
+  }
+
+  .contenido_plantilla {
+    padding: 1rem;
   }
   
   .borrar-plantilla {

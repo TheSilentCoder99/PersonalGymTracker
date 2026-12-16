@@ -74,6 +74,7 @@ a[href="index.html"]:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   transition: border-color 0.2s ease;
   position: relative;
+  overflow: hidden;
 }
 
 .entrenamiento:hover {
@@ -85,8 +86,13 @@ a[href="index.html"]:hover {
   color: #00e676;
   font-size: 1.3rem;
   font-weight: 600;
-  margin-bottom: 0.5rem;
-  padding-right: 2rem;
+  margin: -1.2rem -1.5rem 1rem;
+  padding: 1rem 3.5rem 1rem 1.5rem;
+  background-color: #1a1a1a;
+}
+
+.contenido-entrenamiento {
+  min-width: 0;
 }
 
 .titulo-entrenamiento,
@@ -124,7 +130,7 @@ a[href="index.html"]:hover {
 }
 
 /* Fecha del entrenamiento */
-.entrenamiento > p {
+.contenido-entrenamiento > p {
   color: #bbbbbb;
   font-size: 1rem; /* 16px */
   margin-bottom: 1rem;
@@ -577,6 +583,12 @@ a[href="#arriba"]:hover {
   .entrenamiento {
     padding: 1rem;
   }
+
+  .entrenamiento h3 {
+    margin: -1rem -1rem 1rem;
+    padding: 0.75rem 3rem 0.75rem 1rem;
+    font-size: 1.1rem;
+  }
   
   .borrar-entrenamiento {
     top: 0.75rem;
@@ -588,7 +600,6 @@ a[href="#arriba"]:hover {
   
   .entrenamiento h3 {
     font-size: 1.1rem;
-    padding-right: 2rem;
   }
   
   .borrar-ejercicio {

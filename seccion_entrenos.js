@@ -78,6 +78,15 @@ async function pintarEntrenamientos() {
         htmlEntrenos += `
             <div class="entrenamiento">
 
+            <button class="borrar-entrenamiento" data-id="${este_entreno.id}">
+                x
+            </button>
+
+            <h3><input type="text" class="titulo-entrenamiento" aria-label="Título del entrenamiento"
+                data-id="${este_entreno.id}" value="${escaparTextoHtml(este_entreno.nombre)}"
+                maxlength="80" required></h3>
+
+            <div class="contenido-entrenamiento">
             <button type="button" class="guardar-como-plantilla" data-id="${este_entreno.id}">
                 Guardar como rutina de entrenamiento.
                 </button>
@@ -86,13 +95,6 @@ async function pintarEntrenamientos() {
             Duplicar
             </button>
 
-                <button class="borrar-entrenamiento" data-id="${este_entreno.id}">
-                x
-                </button>
-
-            <h3><input type="text" class="titulo-entrenamiento" aria-label="Título del entrenamiento"
-                data-id="${este_entreno.id}" value="${escaparTextoHtml(este_entreno.nombre)}"
-                maxlength="80" required></h3>
                 <p>${este_entreno.fecha}</p>
 
                 <button class="add-ejercicio" data-id="${este_entreno.id}">
@@ -127,6 +129,7 @@ async function pintarEntrenamientos() {
                         </div>
                         <br>
                         <a href="seccion_ejercicios.html" style="color:lightgreen" target="_blank">Añadir nuevo ejercicio...</a>
+            </div>
             </div>
 
         `;

@@ -50,18 +50,17 @@ async function pintarPlantillas() {
                 x
                 </button>
 
-                <h3>${esta_plantilla.nombre}</h3>
-
-                <button type="button" class="mostrar_ocultar_plantilla">
-                Mostrar plantilla
-                </button>
+                <h3>
+                    <button type="button" class="mostrar_ocultar_plantilla"
+                        aria-expanded="false">${esta_plantilla.nombre}</button>
+                </h3>
 
                 <div class="contenido_plantilla oculto">
                     <ul>${htmlEjercicios}</ul>
 
                     <button type="button" class="guardar-cambios-plantilla" data-id="${esta_plantilla.id}">
                     Guardar cambios
-                    </button>
+                </button>
 
                     <button type="button" class="boton_ver_notas">
              Ver notas
@@ -97,8 +96,9 @@ async function pintarPlantillas() {
     const botones_mostrar_plantilla = document.querySelectorAll('.mostrar_ocultar_plantilla');
     botones_mostrar_plantilla.forEach(boton_mostrar => {
         boton_mostrar.addEventListener('click', () => {
-            const contenedor_a_ocultar = boton_mostrar.nextElementSibling;
-            contenedor_a_ocultar.classList.toggle('oculto');
+            const contenedor_a_ocultar = boton_mostrar.closest('h3').nextElementSibling;
+            const estaOculto = contenedor_a_ocultar.classList.toggle('oculto');
+            boton_mostrar.setAttribute('aria-expanded', String(!estaOculto));
         });
     });
 
