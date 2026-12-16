@@ -362,7 +362,7 @@ function renderizarResumenGeneral(historial, contenedor) {
     contenedor.innerHTML = `
         <ol>
             <li>Peso máximo registrado: <span class="num">${formatearNumero(pesoMaximo)} kg</span></li>
-            <li>Volumen acumulado (kg × repeticiones): <span class="num">${formatearNumero(volumenAcumulado)} kg×reps</span></li>
+            <li>Volumen acumulado (kg × repeticiones): <span class="num">${formatearNumero(volumenAcumulado)}</span></li>
             <li>Días de rutina con cambios: <span class="num">${rutinasConCambios.size}</span></li>
             <li>Registros de ejercicio: <span class="num">${historial.length}</span></li>
             <li>Series registradas: <span class="num">${totalSeries}</span></li>

@@ -44,7 +44,7 @@ function crearRegistroHistorial(idRutina, nombreEjercicio, fecha, series) {
 function inicializarBaseDeDatos() {
     return new Promise((resolve, reject) => {
 
-        const request = indexedDB.open("gymtracker", 10);
+        const request = indexedDB.open("gymtracker", 11);
 
         request.onupgradeneeded = (e) => {
             const db = e.target.result;
@@ -67,18 +67,19 @@ function inicializarBaseDeDatos() {
                 ? db.createObjectStore("historial", { keyPath: "id" })
                 : transaccion.objectStore("historial");
 
-            if (crearHistorial) {
-                const solicitudEntrenamientos = transaccion
-                    .objectStore("entrenamientos")
+            if (e.oldVersion < 11) {
+                historial.clear();
+                const solicitudPlantillas = transaccion
+                    .objectStore("plantillas")
                     .getAll();
 
-                solicitudEntrenamientos.onsuccess = () => {
+                solicitudPlantillas.onsuccess = () => {
                     const fechaMigracion = fechaLocalISO();
-                    solicitudEntrenamientos.result.forEach(entrenamiento => {
-                        agruparEjerciciosPorNombre(entrenamiento.ejercicios)
+                    solicitudPlantillas.result.forEach(plantilla => {
+                        agruparEjerciciosPorNombre(plantilla.ejercicios)
                             .forEach((series, nombreEjercicio) => {
                                 historial.put(crearRegistroHistorial(
-                                    entrenamiento.id,
+                                    plantilla.id,
                                     nombreEjercicio,
                                     fechaMigracion,
                                     series
@@ -91,6 +92,7 @@ function inicializarBaseDeDatos() {
 
         request.onsuccess = (e) => {
             conexion = e.target.result;
+            conexion.onversionchange = () => conexion.close();
             resolve(conexion);
         };
 
@@ -101,60 +103,11 @@ function inicializarBaseDeDatos() {
 // SIEMPRE ES INICIAR - CONECTAR - EJECUTAR - DEVOLVER
 function guardarEntrenamiento(entrenamiento) {
     return new Promise((resolve, reject) => {
-        const transaccion = conexion.transaction(
-            ["entrenamientos", "historial"],
-            "readwrite"
-        );
-        const tablaEntrenamientos = transaccion.objectStore("entrenamientos");
-        const tablaHistorial = transaccion.objectStore("historial");
-        const solicitudAnterior = tablaEntrenamientos.get(entrenamiento.id);
-        let registrosNuevos = 0;
+        const transaccion = conexion.transaction("entrenamientos", "readwrite");
+        const solicitud = transaccion.objectStore("entrenamientos").put(entrenamiento);
 
-        solicitudAnterior.onsuccess = () => {
-            const anterior = solicitudAnterior.result;
-            const seriesAnteriores = agruparEjerciciosPorNombre(anterior?.ejercicios);
-            const seriesActuales = agruparEjerciciosPorNombre(entrenamiento.ejercicios);
-            const fecha = fechaLocalISO();
-
-            seriesActuales.forEach((series, nombreEjercicio) => {
-                const previas = seriesAnteriores.get(nombreEjercicio);
-                const cambiaron = !previas ||
-                    previas.length !== series.length ||
-                    series.some((serie, indice) =>
-                        serie.kg !== previas[indice].kg ||
-                        serie.reps !== previas[indice].reps
-                    );
-
-                if (!cambiaron) {
-                    return;
-                }
-
-                tablaHistorial.put(crearRegistroHistorial(
-                    entrenamiento.id,
-                    nombreEjercicio,
-                    fecha,
-                    series
-                ));
-                registrosNuevos += 1;
-            });
-
-            tablaEntrenamientos.put(entrenamiento);
-        };
-
-        transaccion.oncomplete = () => {
-            resolve();
-            if (registrosNuevos > 0 && typeof BroadcastChannel !== 'undefined') {
-                const canal = new BroadcastChannel(CANAL_HISTORIAL);
-                canal.postMessage({ tipo: 'historial-actualizado' });
-                canal.close();
-            }
-        };
-        transaccion.onerror = () => reject(
-            transaccion.error || new Error('No se pudo guardar el entrenamiento y su historial.')
-        );
-        transaccion.onabort = () => reject(
-            transaccion.error || new Error('Se canceló el guardado del entrenamiento y su historial.')
-        );
+        solicitud.onsuccess = () => resolve();
+        solicitud.onerror = evento => reject(evento.target.error);
     });
 }
 
@@ -272,11 +225,57 @@ function eliminarEjercicio (idEjercicio) {
 // PLANTILLAS
 function guardarPlantilla(plantilla) {
     return new Promise((resolve, reject) => {
-        const tx = conexion.transaction("plantillas", "readwrite");
-        const store = tx.objectStore("plantillas");
-        const request = store.put(plantilla);
-        request.onsuccess = () => resolve();
-        request.onerror = (e) => reject(e.target.error);
+        const transaccion = conexion.transaction(["plantillas", "historial"], "readwrite");
+        const tablaPlantillas = transaccion.objectStore("plantillas");
+        const tablaHistorial = transaccion.objectStore("historial");
+        const solicitudAnterior = tablaPlantillas.get(plantilla.id);
+        let registrosNuevos = 0;
+
+        solicitudAnterior.onsuccess = () => {
+            const anterior = solicitudAnterior.result;
+            const seriesAnteriores = agruparEjerciciosPorNombre(anterior?.ejercicios);
+            const seriesActuales = agruparEjerciciosPorNombre(plantilla.ejercicios);
+            const fecha = fechaLocalISO();
+
+            seriesActuales.forEach((series, nombreEjercicio) => {
+                const previas = seriesAnteriores.get(nombreEjercicio);
+                const cambiaron = !previas ||
+                    previas.length !== series.length ||
+                    series.some((serie, indice) =>
+                        serie.kg !== previas[indice].kg ||
+                        serie.reps !== previas[indice].reps
+                    );
+
+                if (!cambiaron) {
+                    return;
+                }
+
+                tablaHistorial.put(crearRegistroHistorial(
+                    plantilla.id,
+                    nombreEjercicio,
+                    fecha,
+                    series
+                ));
+                registrosNuevos += 1;
+            });
+
+            tablaPlantillas.put(plantilla);
+        };
+
+        transaccion.oncomplete = () => {
+            resolve();
+            if (registrosNuevos > 0 && typeof BroadcastChannel !== 'undefined') {
+                const canal = new BroadcastChannel(CANAL_HISTORIAL);
+                canal.postMessage({ tipo: 'historial-actualizado' });
+                canal.close();
+            }
+        };
+        transaccion.onerror = () => reject(
+            transaccion.error || new Error('No se pudo guardar la rutina y su historial.')
+        );
+        transaccion.onabort = () => reject(
+            transaccion.error || new Error('Se canceló el guardado de la rutina y su historial.')
+        );
     });
 }
  
