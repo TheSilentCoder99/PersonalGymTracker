@@ -25,6 +25,7 @@ let ejerciciosPredeterminados = [
 
 let ejerciciosDB = [];
 let EjerciciosTotales = [];
+let multimediaURLsTemporales = [];
 
 async function cargarEjercicios() {
     
@@ -41,22 +42,30 @@ function pintarEjercicios(lista = EjerciciosTotales){
 
 let div_ejercicios = document.getElementById('lista-ejercicios');
 
+  multimediaURLsTemporales.forEach(url => URL.revokeObjectURL(url));
+  multimediaURLsTemporales = [];
   div_ejercicios.innerHTML = "";
 
 lista.forEach(dato => {
 
     let htmlImagenes = "";
 
-    // SI EL EJERCICIO CONTIENE IMÁGENES, SE CREA SU ETIQUETA CON LA URL DINÁMICAMENTE PARA MOSTRARLA DESPUÉS EN EL CARROUSSEL
+    // SI EL EJERCICIO CONTIENE MULTIMEDIA, SE CREA SU ETIQUETA PARA EL CARROUSEL
     if (dato.imagenes && dato.imagenes.length > 0) {
 
-       dato.imagenes.forEach(imagen => {
-        const url = imagen instanceof File
-        ? URL.createObjectURL(imagen)
-        : imagen; // ya es un string con la ruta
+        dato.imagenes.forEach(multimedia => {
+            const esArchivo = multimedia instanceof Blob;
+            const url = esArchivo ? URL.createObjectURL(multimedia) : multimedia;
+            const esVideo = esArchivo && multimedia.type.startsWith('video/');
 
-    htmlImagenes += `<img src="${url}" class="carrusel-imagen">`;
-});
+            if (esArchivo) {
+                multimediaURLsTemporales.push(url);
+            }
+
+            htmlImagenes += esVideo
+                ? `<video src="${url}" class="carrusel-media carrusel-video" controls preload="metadata"></video>`
+                : `<img src="${url}" class="carrusel-media carrusel-imagen" alt="Imagen de ejercicio">`;
+        });
 
     }
 
@@ -90,27 +99,44 @@ lista.forEach(dato => {
     </div>`;
 });
 
-// LÓGICA DEL CARROUSSEL
+// LÓGICA DEL CARROUSEL
 document.querySelectorAll('.carrusel').forEach(carrusel => {
-    const imagenes = carrusel.querySelectorAll('.carrusel-imagen');
-    if (imagenes.length === 0) return;
+    const multimedia = carrusel.querySelectorAll('.carrusel-media');
+    const botonAnterior = carrusel.querySelector('.carrusel-prev');
+    const botonSiguiente = carrusel.querySelector('.carrusel-next');
+    if (multimedia.length === 0) {
+        botonAnterior.hidden = true;
+        botonSiguiente.hidden = true;
+        return;
+    }
+
+    if (multimedia.length === 1) {
+        botonAnterior.hidden = true;
+        botonSiguiente.hidden = true;
+    }
 
     let indice = 0;
 
-    imagenes.forEach((img, i) => {
-        img.style.display = i === 0 ? 'block' : 'none';
+    multimedia.forEach((elemento, i) => {
+        elemento.style.display = i === 0 ? 'block' : 'none';
     });
 
-    carrusel.querySelector('.carrusel-prev').addEventListener('click', () => {
-        imagenes[indice].style.display = 'none';
-        indice = (indice - 1 + imagenes.length) % imagenes.length;
-        imagenes[indice].style.display = 'block';
+    botonAnterior.addEventListener('click', () => {
+        multimedia[indice].style.display = 'none';
+        if (multimedia[indice] instanceof HTMLVideoElement) {
+            multimedia[indice].pause();
+        }
+        indice = (indice - 1 + multimedia.length) % multimedia.length;
+        multimedia[indice].style.display = 'block';
     });
 
-    carrusel.querySelector('.carrusel-next').addEventListener('click', () => {
-        imagenes[indice].style.display = 'none';
-        indice = (indice + 1) % imagenes.length;
-        imagenes[indice].style.display = 'block';
+    botonSiguiente.addEventListener('click', () => {
+        multimedia[indice].style.display = 'none';
+        if (multimedia[indice] instanceof HTMLVideoElement) {
+            multimedia[indice].pause();
+        }
+        indice = (indice + 1) % multimedia.length;
+        multimedia[indice].style.display = 'block';
     });
 });
 
@@ -186,6 +212,32 @@ div_add_ejercicio.classList.toggle('oculto');
 });
 
 const formulario_ejercicio = document.getElementById('formulario-ejercicio');
+const input_multimedia = document.getElementById('multimedia_ejercicio');
+
+function validarMultimedia(files) {
+    const archivos = Array.from(files);
+
+    if (archivos.length === 0) {
+        return '';
+    }
+
+    const sonFotos = archivos.every(archivo => archivo.type.startsWith('image/'));
+    const esUnVideo = archivos.length === 1 && archivos[0].type.startsWith('video/');
+
+    if ((sonFotos && archivos.length <= 3) || esUnVideo) {
+        return '';
+    }
+
+    return 'Selecciona hasta 3 fotos o un único vídeo. No se pueden mezclar.';
+}
+
+input_multimedia.addEventListener('change', () => {
+    input_multimedia.setCustomValidity(validarMultimedia(input_multimedia.files));
+    if (!input_multimedia.validity.valid) {
+        input_multimedia.reportValidity();
+    }
+});
+
 document.getElementById('nombre_ejercicio').addEventListener('input', (event) => {
     event.target.setCustomValidity('');
 });
@@ -199,13 +251,16 @@ formulario_ejercicio.addEventListener('submit', async (event) => {
     const campo_nombre = document.getElementById('nombre_ejercicio');
     const campo_musculo = document.getElementById('musculo_ejercicio');
     const campo_descripcion = document.getElementById('descripción_ejercicio');
-    const input_multimedia_nueva = document.getElementById('multimedia_ejercicio');
+    const input_multimedia_nueva = input_multimedia;
 
     campo_nombre.setCustomValidity(
         campo_nombre.value.trim() ? '' : 'El nombre del ejercicio no puede estar vacío.'
     );
     campo_musculo.setCustomValidity(
         campo_musculo.value.trim() ? '' : 'El músculo no puede estar vacío.'
+    );
+    input_multimedia_nueva.setCustomValidity(
+        validarMultimedia(input_multimedia_nueva.files)
     );
 
     if (!formulario_ejercicio.checkValidity()) {
@@ -214,13 +269,6 @@ formulario_ejercicio.addEventListener('submit', async (event) => {
     }
 
     const archivos = Array.from(input_multimedia_nueva.files);
-    const archivoNoEsImagen = archivos.find(archivo => !archivo.type.startsWith('image/'));
-
-    if (archivoNoEsImagen) {
-        alert('Selecciona únicamente archivos de imagen.');
-        input_multimedia_nueva.focus();
-        return;
-    }
 
     const input_nombre_nuevo = campo_nombre.value.trim();
     const input_musculo_nuevo = campo_musculo.value.trim();

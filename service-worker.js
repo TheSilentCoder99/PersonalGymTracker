@@ -1,4 +1,4 @@
-const CACHE_NAME = "gym-tracker-v9";
+const CACHE_NAME = "gym-tracker-v11";
 
 const ARCHIVOS_CACHE = [
     "./",

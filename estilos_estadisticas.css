@@ -53,6 +53,12 @@ a[href="index.html"]:hover {
   margin-bottom: 2rem;
 }
 
+.titulo-seccion {
+  color: #00e676;
+  font-size: 1.3rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
 /* Contenedor de estadísticas */
 .mostrar_estadisticas {
   background-color: #121212;
@@ -193,25 +199,6 @@ a[href="index.html"]:hover {
   font-size: 1rem; /* 16px */
 }
 
-/* Etiqueta que muestra el peso récord */
-#peso_pr {
-  display: block;
-  color: #ffffff;
-  font-size: 1.8rem;
-  font-weight: 700;
-  text-align: center;
-  padding: 1rem;
-  background-color: #0a0a0a;
-  border-radius: 16px;
-  border: 2px solid #00e676;
-  margin-top: 0.5rem;
-  transition: all 0.3s ease;
-}
-
-#peso_pr:not(:empty) {
-  animation: pulseRecord 0.5s ease;
-}
-
 /* ==================== ESTILOS PARA ESTADÍSTICAS GENERALES ==================== */
 
 /* Contenedor de estadísticas */
@@ -268,25 +255,106 @@ a[href="index.html"]:hover {
   white-space: nowrap;
 }
 
-/* ==================== ANIMACIONES ==================== */
-
-/* Animación de pulso cuando se muestra el récord */
-@keyframes pulseRecord {
-  0% {
-    transform: scale(1);
-    border-color: #00e676;
-  }
-  50% {
-    transform: scale(1.02);
-    border-color: #00ff88;
-    box-shadow: 0 0 20px rgba(0, 230, 118, 0.3);
-  }
-  100% {
-    transform: scale(1);
-    border-color: #00e676;
-  }
+/* ==================== GRÁFICAS Y DATOS SEMANALES ==================== */
+.resumen-record {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  color: #cccccc;
+  background-color: #0a0a0a;
+  border: 1px solid #00e676;
+  border-radius: 12px;
 }
 
+.resumen-record strong,
+.resumen-record span:nth-child(2) {
+  color: #00e676;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.panel-grafica {
+  margin-top: 1.5rem;
+  padding: 1rem 0.5rem;
+  background-color: #0a0a0a;
+  border-radius: 12px;
+}
+
+.panel-grafica h3,
+.tabla-semanal-contenedor h3 {
+  margin: 0 0 0.5rem;
+}
+
+.grafica-semanal {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.linea-eje {
+  stroke: #777;
+  stroke-width: 1;
+}
+
+.linea-guia {
+  stroke: #333;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.etiqueta-eje {
+  fill: #aaa;
+  font-size: 12px;
+}
+
+.barra-grafica {
+  fill: #00e676;
+}
+
+.linea-grafica {
+  fill: none;
+  stroke: #00e676;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.punto-grafica {
+  fill: #121212;
+  stroke: #00e676;
+  stroke-width: 2;
+}
+
+.tabla-semanal-contenedor {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+.tabla-semanal {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  color: #ccc;
+  text-align: left;
+}
+
+.tabla-semanal th,
+.tabla-semanal td {
+  padding: 0.65rem;
+  border-bottom: 1px solid #333;
+  white-space: nowrap;
+}
+
+.tabla-semanal thead th {
+  color: #00e676;
+}
+
+/* ==================== ANIMACIONES ==================== */
 /* Animación de entrada para las estadísticas */
 @keyframes slideInRight {
   from {
@@ -323,7 +391,7 @@ a[href="index.html"]:hover {
     padding-left: 0.75rem;
   }
   
-  /* Ajustes para peso récord en móvil */
+  /* Ajustes del selector de ejercicio en móvil */
   .mostrar_pr {
     padding: 1rem;
   }
@@ -331,11 +399,6 @@ a[href="index.html"]:hover {
   .selector_ejercicio {
     padding: 10px 12px;
     font-size: 1rem; /* 16px */
-  }
-  
-  #peso_pr {
-    font-size: 1.4rem;
-    padding: 0.75rem;
   }
   
   .mostrar_pr label {
@@ -377,40 +440,7 @@ a[href="index.html"]:hover {
     padding: 1.2rem;
   }
   
-  #peso_pr {
-    font-size: 1.6rem;
-  }
-  
   .mostrar_estadisticas ol li {
     padding: 1rem 1.5rem;
   }
-}
-
-/* ==================== ESTILO PARA CUANDO NO HAY DATOS ==================== */
-
-/* Mensaje cuando no hay ejercicios guardados */
-.mostrar_pr:has(#peso_pr:empty) #peso_pr {
-  border-color: #333;
-  color: #666;
-}
-
-#peso_pr:empty::before {
-  content: "Selecciona un ejercicio";
-  color: #666;
-  font-size: 1rem; /* 16px */
-  font-weight: 400;
-}
-
-/* Cuando el selector está vacío o no hay datos */
-.mostrar_estadisticas:has(ol:empty) {
-  padding: 2rem;
-  text-align: center;
-  color: #666;
-}
-
-.mostrar_estadisticas ol:empty::before {
-  content: "No hay datos de entrenamientos aún. ¡Empieza a entrenar! 💪";
-  font-style: italic;
-  color: #666;
-  font-size: 1rem; /* 16px */
 }
