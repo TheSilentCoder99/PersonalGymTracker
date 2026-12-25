@@ -28,7 +28,7 @@ let EjerciciosTotales = [];
 let multimediaURLsTemporales = [];
 
 async function cargarEjercicios() {
-    
+
      ejerciciosDB = await obtenerEjercicios();
      EjerciciosTotales = [
 
@@ -50,7 +50,7 @@ lista.forEach(dato => {
 
     let htmlImagenes = "";
 
-    // SI EL EJERCICIO CONTIENE MULTIMEDIA, SE CREA SU ETIQUETA PARA EL CARROUSEL
+
     if (dato.imagenes && dato.imagenes.length > 0) {
 
         dato.imagenes.forEach(multimedia => {
@@ -69,7 +69,7 @@ lista.forEach(dato => {
 
     }
 
-    // SI EL EJERCICIO SOBRE EL QUE SE ESTÉ EN ESE MOMENTO TIENE EL ATRIBUTO ID, O SEA, HA SIDO AÑADIDO POR EL USUARIO, SE LE MUESTRA EL BOTÓN DE BORRAR, SI NO, NO.
+
     const botonBorrar = dato.id
     ? `<button type="button" class="borrar-ejercicio" data-id="${dato.id}">✕</button>`
     : "";
@@ -95,11 +95,11 @@ lista.forEach(dato => {
 
             </div>
         </div>
-        
+
     </div>`;
 });
 
-// LÓGICA DEL CARROUSEL
+
 document.querySelectorAll('.carrusel').forEach(carrusel => {
     const multimedia = carrusel.querySelectorAll('.carrusel-media');
     const botonAnterior = carrusel.querySelector('.carrusel-prev');
@@ -160,7 +160,7 @@ todosLosBotonesDeEjercicio.forEach(botonDeEjercicio => {
 document.querySelectorAll('.borrar-ejercicio').forEach(boton_borrar_ejercicio => {
     boton_borrar_ejercicio.addEventListener('click', async () => {
 
-        // OBTENGO EL ID DEL BOTÓN DE BORRAR EJERCICIO
+
         const id = Number(boton_borrar_ejercicio.dataset.id);
 
         const confirmar = confirm('¿Eliminar este ejercicio?');
@@ -171,7 +171,7 @@ document.querySelectorAll('.borrar-ejercicio').forEach(boton_borrar_ejercicio =>
             pintarEjercicios();
         };
 
-        
+
     });
 });
 
@@ -185,15 +185,15 @@ await cargarEjercicios();
 
 pintarEjercicios();
 
-// OBTENGO LOS DATOS DEL INPUT
+
 const buscador = document.getElementById('buscador_ejercicios');
 
-// CREO UN EVENTO EN EL BUSCADOR
+
 buscador.addEventListener('input', () => {
     const texto = buscador.value.toLowerCase();
 
-    // SI ALGÚN ELEMENTO DEL ARRAY EJERCICIOS INCLUYE EL CONTENIDO DEL TEXTO, ÉSTE ELEMENTO ES EL ÚNICO QUE SE PINTA
-    const resultado = EjerciciosTotales.filter(dato => 
+
+    const resultado = EjerciciosTotales.filter(dato =>
         dato.nombre.toLowerCase().includes(texto) || dato.musculo.toLowerCase().includes(texto)
     );
     pintarEjercicios(resultado);

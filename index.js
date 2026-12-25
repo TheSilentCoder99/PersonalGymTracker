@@ -105,34 +105,34 @@ const frases = [
     "Empieza donde estás, usa lo que tienes, haz lo que puedas."
 ];
 
-// DESDE EL INDEX PUEDO IR A OTRAS SECCIONES. ESTE CÓDIGO ES PARA NO CREAR LISTENER PARA CADA BOTÓN. SE OBTIENE DESDE EL CONTENEDOR PADRE. SE ESCUCHAN LOS CLICK DENTRO DE ÉL A CADA BOTÓN. SE EXTRAE LA URL QUE CONTIENE CADA BOTON EN SU DATA-URL Y SE GUARDA EN UNA VARIABLE QUE USAMOS PARA REDIRIGIRNOS A LA VENTANA CORRESPONDIENTE.
+
 const contenedor_botones = document.getElementById("botones-nav");
 
-// Escuchamos el evento click
+
 contenedor_botones.addEventListener("click", (evento) => {
 
-    // Verificamos que el clic haya sido en un botón con la clase correcta
+
     const boton = evento.target.closest(".boton-nav");
 
-    // Si no es uno de nuestros botones, ignoramos el clic
+
     if (!boton) return
 
-    // Obtenemos la ruta guardada en el atributo data-url
+
     const destino = boton.dataset.url;
 
-    // Cambiamos a la ventana que apunte ese botón
+
     window.location.href = destino;
 });
 
 
-// PEGO LOS DATOS DEL FORMULARIO AL JS
+
 const fecha_entreno = document.getElementById('fecha_nueva_semana');
 const nombre_entreno = document.getElementById('nombre_entreno');
 
 const formulario_entrenamiento = document.getElementById('formulario-entrenamiento');
 nombre_entreno.addEventListener('input', () => nombre_entreno.setCustomValidity(''));
 
-// FUNCIÓN QUE CREA UN ENTRENAMIENTO Y LO GUARDA EN EL ARRAY DE ENTRENAMIENTOS QUE YA ESTABA CREADO
+
 async function crearEntrenamiento(nombre, fecha) {
     const entrenamiento = {
         id: Date.now(),
@@ -141,7 +141,7 @@ async function crearEntrenamiento(nombre, fecha) {
         ejercicios: []
     };
 
-    // GUARDO EL ENTRENAMIENTO EN LA BD
+
     await guardarEntrenamiento(entrenamiento);
 }
 
@@ -157,12 +157,12 @@ formulario_entrenamiento.addEventListener('submit', async function (event) {
         return;
     }
 
-    // SI LA FECHA SE DEJA VACÍA, SE TOMA POR DEFECTO EL DÍA ACTUAL
+
     if (fecha_entreno.value === '') {
 
         const hoy = new Date();
         const year = hoy.getFullYear();
-        const mes = String(hoy.getMonth() + 1).padStart(2, '0'); // Enero es 0
+        const mes = String(hoy.getMonth() + 1).padStart(2, '0');
         const dia = String(hoy.getDate()).padStart(2, '0');
         fecha_entreno.value = `${year}-${mes}-${dia}`;
     }
@@ -180,7 +180,7 @@ formulario_entrenamiento.addEventListener('submit', async function (event) {
 
 window.onload = async function () {
 
-    // CREO O ABRO LA BD PARA PODER HACER OPS RELACIONADAS CON ELLA
+
     await inicializarBaseDeDatos();
 
     const indiceAleatorio = Math.floor(Math.random() * frases.length);

@@ -1,30 +1,26 @@
 .oculto {
   display: none;
 }
-
 .boton_ver_notas {
   background-color: #1f1f1f;
   border: 1px solid #333;
   color: white;
   padding: 8px 16px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-weight: 500;
   border-radius: 40px;
   cursor: pointer;
   transition: all 0.2s ease;
   margin-top: 0.5rem;
 }
-
 .boton_ver_notas:hover {
   background-color: #2a2a2a;
   border-color: #00e676;
   color: #00e676;
 }
-
 .nota_ejercicio.oculto {
   display: none;
 }
-
 .nota_entreno {
   width: 100%;
   min-height: 80px;
@@ -33,21 +29,19 @@
   color: white;
   padding: 10px 12px;
   border-radius: 12px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-family: inherit;
   resize: vertical;
   transition: border-color 0.2s ease;
   margin-bottom: 0.75rem;
 }
-
 .nota_entreno:focus {
   outline: none;
   border-color: #00e676;
 }
-
 .nota_ejercicio p {
   color: #cccccc;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   line-height: 1.6;
   padding: 0.75rem;
   background-color: #0a0a0a;
@@ -57,31 +51,27 @@
   white-space: pre-wrap;
   word-break: break-word;
 }
-
 .add_notas {
   background-color: #00e676;
   border: none;
   color: #0a0a0a;
   padding: 10px 20px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-weight: 600;
   border-radius: 40px;
   cursor: pointer;
   transition: all 0.2s ease;
   width: 100%;
 }
-
 .add_notas:hover {
   background-color: #00c853;
   transform: scale(1.01);
 }
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
 body {
   background-color: #0a0a0a;
   color: #ffffff;
@@ -92,13 +82,9 @@ body {
   position: relative;
   font-size: 16px;
 }
-
-/* Desplazamiento suave global */
 html {
   scroll-behavior: smooth;
 }
-
-/* Títulos en verde */
 h1 {
   color: #00e676;
   font-size: 2rem;
@@ -107,8 +93,6 @@ h1 {
   padding-left: 1rem;
   margin-bottom: 1.5rem;
 }
-
-/* Enlace "Volver" estilo botón */
 a[href="index.html"] {
   display: inline-block;
   background-color: #1f1f1f;
@@ -124,22 +108,17 @@ a[href="index.html"] {
   text-decoration: none;
   margin-bottom: 1.5rem;
 }
-
 a[href="index.html"]:hover {
   background-color: #2a2a2a;
   border-color: #00e676;
   color: #00e676;
 }
-
-/* Contenedor de todas las plantillas */
 #All-plantillas {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   margin: 1.5rem 0 2rem 0;
 }
-
-/* ==================== TARJETA DE PLANTILLA ==================== */
 .plantilla {
   background-color: #121212;
   border-radius: 20px;
@@ -149,17 +128,12 @@ a[href="index.html"]:hover {
   position: relative;
   overflow: hidden;
 }
-
 .plantilla:hover {
   border-color: #00e676;
 }
-
-/* Encabezado de la plantilla */
 .plantilla h3 {
   margin: 0;
 }
-
-/* ==================== BOTÓN DE BORRAR PLANTILLA ==================== */
 .borrar-plantilla {
   position: absolute;
   top: 1rem;
@@ -178,15 +152,12 @@ a[href="index.html"]:hover {
   align-items: center;
   justify-content: center;
 }
-
 .borrar-plantilla:hover {
   background-color: #441111;
   border-color: #ff0000;
   color: #ff8888;
   transform: scale(1.05);
 }
-
-/* ==================== BOTÓN MOSTRAR PLANTILLA ==================== */
 .mostrar_ocultar_plantilla {
   width: 100%;
   display: flex;
@@ -203,33 +174,26 @@ a[href="index.html"]:hover {
   cursor: pointer;
   transition: all 0.2s ease;
 }
-
 .mostrar_ocultar_plantilla::after {
   content: "▾";
   color: #00e676;
   font-size: 1.2rem;
   transition: transform 0.3s ease;
 }
-
 .mostrar_ocultar_plantilla[aria-expanded="true"]::after {
   transform: rotate(180deg);
 }
-
 .mostrar_ocultar_plantilla:hover {
   background-color: #2a2a2a;
   color: #00ff88;
 }
-
-/* ==================== CONTENIDO DE LA PLANTILLA ==================== */
 .contenido_plantilla {
   padding: 1rem 1.5rem 1.5rem;
   animation: fadeIn 0.3s ease;
 }
-
 .contenido_plantilla.oculto {
   display: none;
 }
-
 .contenido_plantilla ul {
   list-style: none;
   padding: 0;
@@ -237,10 +201,8 @@ a[href="index.html"]:hover {
   flex-direction: column;
   gap: 0.75rem;
   margin-bottom: 1rem;
-  /* Centrar los elementos */
   align-items: center;
 }
-
 .contenido_plantilla ul > li {
   background-color: #0a0a0a;
   padding: 0.75rem;
@@ -248,23 +210,19 @@ a[href="index.html"]:hover {
   border-left: 3px solid #00e676;
   font-weight: 600;
   color: #00e676;
-  /* Centrar el contenido */
   text-align: center;
   width: 100%;
   max-width: 500px;
 }
-
 .contenido_plantilla ul > li ol {
   list-style: none;
   padding: 0;
   margin-top: 0.5rem;
   padding-left: 0.5rem;
-  /* Centrar las series */
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-
 .contenido_plantilla ul > li ol li {
   color: #cccccc;
   font-weight: normal;
@@ -279,12 +237,9 @@ a[href="index.html"]:hover {
   width: 100%;
   max-width: 300px;
 }
-
 .contenido_plantilla ul > li ol li:last-child {
   border-bottom: none;
 }
-
-/* ==================== INPUTS DE KG Y REPES ==================== */
 .contenido_plantilla input[type="number"] {
   background-color: #1a1a1a;
   border: 1px solid #333;
@@ -296,26 +251,20 @@ a[href="index.html"]:hover {
   transition: border-color 0.2s ease;
   text-align: center;
 }
-
 .contenido_plantilla input[type="number"]:focus {
   outline: none;
   border-color: #00e676;
 }
-
 .contenido_plantilla input[type="number"]::-webkit-inner-spin-button,
 .contenido_plantilla input[type="number"]::-webkit-outer-spin-button {
   opacity: 0.5;
 }
-
 .kg-plantilla {
   width: 60px;
 }
-
 .repes-plantilla {
   width: 50px;
 }
-
-/* ==================== BOTÓN GUARDAR CAMBIOS ==================== */
 .guardar-cambios-plantilla {
   background-color: #00e676;
   border: none;
@@ -329,13 +278,10 @@ a[href="index.html"]:hover {
   width: 100%;
   margin-top: 0.5rem;
 }
-
 .guardar-cambios-plantilla:hover {
   background-color: #00c853;
   transform: scale(1.01);
 }
-
-/* ==================== ANIMACIONES ==================== */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -346,33 +292,24 @@ a[href="index.html"]:hover {
     transform: translateY(0);
   }
 }
-
-
-/* ==================== MEDIA QUERIES ==================== */
-
 @media (max-width: 550px) {
   body {
     padding: 1rem;
   }
-  
   h1 {
     font-size: 1.7rem;
     padding-left: 0.75rem;
   }
-  
   .plantilla {
     padding: 0;
   }
-  
   .mostrar_ocultar_plantilla {
     padding: 0.75rem 3.5rem 0.75rem 1rem;
     font-size: 1rem;
   }
-
   .contenido_plantilla {
     padding: 1rem;
   }
-  
   .borrar-plantilla {
     top: 0.75rem;
     right: 0.75rem;
@@ -380,43 +317,36 @@ a[href="index.html"]:hover {
     height: 28px;
     font-size: 1rem;
   }
-  
   .mostrar_ocultar_plantilla {
     padding: 6px 12px;
     font-size: 0.9rem;
   }
-  
   .contenido_plantilla ul > li {
     padding: 0.5rem;
     font-size: 0.9rem;
     max-width: 100%;
   }
-  
   .contenido_plantilla ul > li ol li {
     font-size: 0.9rem;
     padding: 0.4rem 0;
-    flex-direction: row; /* Cambiado de column a row */
+    flex-direction: row;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     max-width: 100%;
-    flex-wrap: wrap; /* Permite que los elementos se envuelvan si no caben */
+    flex-wrap: wrap;
   }
-  
   .contenido_plantilla input[type="number"] {
     width: 70px;
     padding: 4px 6px;
     font-size: 0.9rem;
   }
-  
   .kg-plantilla {
     width: 50px;
   }
-  
   .repes-plantilla {
     width: 45px;
   }
-  
   .guardar-cambios-plantilla {
     padding: 8px 16px;
     font-size: 0.9rem;

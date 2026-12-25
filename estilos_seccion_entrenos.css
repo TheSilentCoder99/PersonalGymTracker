@@ -1,13 +1,11 @@
 .oculto {
   display: none;
 }
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
 body {
   background-color: #0a0a0a;
   color: #ffffff;
@@ -16,15 +14,11 @@ body {
   max-width: 700px;
   margin: 0 auto;
   position: relative;
-  font-size: 16px; /* Tamaño base para todo el body */
+  font-size: 16px;
 }
-
-/* Desplazamiento suave global */
 html {
   scroll-behavior: smooth;
 }
-
-/* Títulos en verde */
 h1 {
   color: #00e676;
   font-size: 2rem;
@@ -33,15 +27,13 @@ h1 {
   padding-left: 1rem;
   margin-bottom: 1.5rem;
 }
-
-/* Enlace "Volver" estilo botón */
 a[href="index.html"] {
   display: inline-block;
   background-color: #1f1f1f;
   border: 1px solid #333;
   color: white;
   padding: 10px 20px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-weight: 500;
   border-radius: 60px;
   cursor: pointer;
@@ -50,22 +42,17 @@ a[href="index.html"] {
   text-decoration: none;
   margin-bottom: 1.5rem;
 }
-
 a[href="index.html"]:hover {
   background-color: #2a2a2a;
   border-color: #00e676;
   color: #00e676;
 }
-
-/* Contenedor de todos los entrenamientos */
 #All-entrenos {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   margin: 1.5rem 0 2rem 0;
 }
-
-/* ==================== TARJETA DE ENTRENAMIENTO ==================== */
 .entrenamiento {
   background-color: #121212;
   border-radius: 20px;
@@ -75,23 +62,18 @@ a[href="index.html"]:hover {
   position: relative;
   overflow: hidden;
 }
-
 .entrenamiento:hover {
   border-color: #00e676;
 }
-
-/* Encabezado desplegable del entrenamiento */
 .entrenamiento h3 {
   margin: 0;
 }
-
 .encabezado-entrenamiento {
   display: flex;
   align-items: center;
   background-color: #1a1a1a;
   border-radius: 20px 20px 0 0;
 }
-
 .titulo-entrenamiento {
   min-width: 0;
   flex: 1;
@@ -104,7 +86,6 @@ a[href="index.html"]:hover {
   border: none;
   border-radius: 0;
 }
-
 .mostrar_ocultar_entrenamiento {
   flex: 0 0 auto;
   width: 56px;
@@ -118,32 +99,26 @@ a[href="index.html"]:hover {
   align-items: center;
   justify-content: center;
 }
-
 .mostrar_ocultar_entrenamiento::after {
   content: "▾";
   font-size: 1.2rem;
   transition: transform 0.3s ease;
 }
-
 .mostrar_ocultar_entrenamiento[aria-expanded="true"]::after {
   transform: rotate(180deg);
 }
-
 .mostrar_ocultar_entrenamiento:hover {
   background-color: #2a2a2a;
   color: #00ff88;
 }
-
 .contenido-entrenamiento {
   min-width: 0;
   padding: 1rem 1.5rem 1.5rem;
   animation: fadeIn 0.3s ease;
 }
-
 .contenido-entrenamiento.oculto {
   display: none;
 }
-
 .titulo-entrenamiento,
 .nombre-ejercicio {
   box-sizing: border-box;
@@ -155,14 +130,12 @@ a[href="index.html"]:hover {
   border-radius: 6px;
   padding: 2px 4px;
 }
-
 .titulo-entrenamiento:focus,
 .nombre-ejercicio:focus {
   outline: none;
   background-color: #1a1a1a;
   border-color: #00e676;
 }
-
 .encabezado-entrenamiento .titulo-entrenamiento {
   width: auto;
   flex: 1;
@@ -173,13 +146,11 @@ a[href="index.html"]:hover {
   font-size: 1.1rem;
   font-weight: 600;
 }
-
 .encabezado-entrenamiento .titulo-entrenamiento:focus {
   border: none;
   background-color: #2a2a2a;
   box-shadow: inset 0 -2px #00e676;
 }
-
 .nombre-ejercicio {
   display: block;
   padding-right: 2rem;
@@ -189,21 +160,16 @@ a[href="index.html"]:hover {
   border-color: #333;
   font-weight: normal;
 }
-
 .nombre-ejercicio option {
   color: white;
   background-color: #1a1a1a;
 }
-
-/* Fecha del entrenamiento */
 .contenido-entrenamiento > p {
   color: #bbbbbb;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   margin-bottom: 1rem;
   line-height: 1.4;
 }
-
-/* ==================== BOTÓN DE BORRAR ENTRENAMIENTO ==================== */
 .borrar-entrenamiento {
   position: absolute;
   top: 1rem;
@@ -222,21 +188,18 @@ a[href="index.html"]:hover {
   align-items: center;
   justify-content: center;
 }
-
 .borrar-entrenamiento:hover {
   background-color: #441111;
   border-color: #ff0000;
   color: #ff8888;
   transform: scale(1.05);
 }
-
-/* ==================== BOTONES DE ACCIÓN ==================== */
 .add-ejercicio {
   background-color: #1f1f1f;
   border: 1px solid #333;
   color: white;
   padding: 8px 16px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-weight: 500;
   border-radius: 40px;
   cursor: pointer;
@@ -244,39 +207,33 @@ a[href="index.html"]:hover {
   margin-top: 0.5rem;
   margin-right: 0.5rem;
 }
-
 .add-ejercicio:hover {
   background-color: #2a2a2a;
   border-color: #00e676;
   color: #00e676;
 }
-
 .boton_ver_notas {
   background-color: #1f1f1f;
   border: 1px solid #333;
   color: white;
   padding: 8px 16px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-weight: 500;
   border-radius: 40px;
   cursor: pointer;
   transition: all 0.2s ease;
   margin-top: 0.5rem;
 }
-
 .boton_ver_notas:hover {
   background-color: #2a2a2a;
   border-color: #00e676;
   color: #00e676;
 }
-
-/* ==================== LISTA DE EJERCICIOS ==================== */
 .mostrar_ejercicios {
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid #2c2c2c;
 }
-
 .mostrar_ejercicios ul {
   list-style: none;
   padding: 0;
@@ -284,7 +241,6 @@ a[href="index.html"]:hover {
   flex-direction: column;
   gap: 0.75rem;
 }
-
 .mostrar_ejercicios ul > li {
   background-color: #0a0a0a;
   padding: 0.75rem;
@@ -294,29 +250,24 @@ a[href="index.html"]:hover {
   color: #00e676;
   position: relative;
   padding-right: 2.5rem;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
 }
-
 .mostrar_ejercicios ul > li ol {
   list-style: none;
   padding: 0;
   margin-top: 0.5rem;
   padding-left: 0.5rem;
 }
-
 .mostrar_ejercicios ul > li ol li {
   color: #cccccc;
   font-weight: normal;
   padding: 0.25rem 0;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   border-bottom: 1px solid #1a1a1a;
 }
-
 .mostrar_ejercicios ul > li ol li:last-child {
   border-bottom: none;
 }
-
-/* ==================== BOTÓN BORRAR EJERCICIO ==================== */
 .borrar-ejercicio {
   position: absolute;
   top: 0.5rem;
@@ -335,15 +286,12 @@ a[href="index.html"]:hover {
   align-items: center;
   justify-content: center;
 }
-
 .borrar-ejercicio:hover {
   background-color: #441111;
   border-color: #ff0000;
   color: #ff8888;
   transform: scale(1.05);
 }
-
-/* ==================== NOTAS ==================== */
 .nota_ejercicio {
   margin-top: 1rem;
   padding: 1rem;
@@ -352,11 +300,9 @@ a[href="index.html"]:hover {
   border: 1px solid #2c2c2c;
   transition: all 0.3s ease;
 }
-
 .nota_ejercicio.oculto {
   display: none;
 }
-
 .nota_entreno {
   width: 100%;
   min-height: 80px;
@@ -365,21 +311,19 @@ a[href="index.html"]:hover {
   color: white;
   padding: 10px 12px;
   border-radius: 12px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-family: inherit;
   resize: vertical;
   transition: border-color 0.2s ease;
   margin-bottom: 0.75rem;
 }
-
 .nota_entreno:focus {
   outline: none;
   border-color: #00e676;
 }
-
 .nota_ejercicio p {
   color: #cccccc;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   line-height: 1.6;
   padding: 0.75rem;
   background-color: #0a0a0a;
@@ -389,26 +333,22 @@ a[href="index.html"]:hover {
   white-space: pre-wrap;
   word-break: break-word;
 }
-
 .add_notas {
   background-color: #00e676;
   border: none;
   color: #0a0a0a;
   padding: 10px 20px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-weight: 600;
   border-radius: 40px;
   cursor: pointer;
   transition: all 0.2s ease;
   width: 100%;
 }
-
 .add_notas:hover {
   background-color: #00c853;
   transform: scale(1.01);
 }
-
-/* ==================== BOTÓN GUARDAR COMO PLANTILLA ==================== */
 .guardar-como-plantilla,
 .duplicar-entrenamiento {
   background-color: rgb(13, 115, 69);
@@ -423,46 +363,38 @@ a[href="index.html"]:hover {
   margin-top: 0.5rem;
   margin-right: 0.5rem;
 }
-
 .guardar-como-plantilla:hover,
 .duplicar-entrenamiento:hover {
   background-color: #2a2a2a;
   border-color: #00e676;
   color: #00e676;
 }
-
 .guardar-como-plantilla:active,
 .duplicar-entrenamiento:active {
   transform: scale(0.98);
 }
-
-/* ==================== FORMULARIO DE EJERCICIOS ==================== */
 .formulario_ejercicios {
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid #2c2c2c;
   transition: all 0.3s ease;
 }
-
 .formulario_ejercicios.oculto {
   display: none;
 }
-
 .formulario_ejercicios form {
   background-color: #0e0e0e;
   padding: 1rem;
   border-radius: 16px;
   margin-top: 0.5rem;
 }
-
 .formulario_ejercicios form label {
   color: #00e676;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-weight: 500;
   margin-bottom: 0.25rem;
   display: inline-block;
 }
-
 .formulario_ejercicios form select {
   width: 100%;
   background-color: #1a1a1a;
@@ -470,7 +402,7 @@ a[href="index.html"]:hover {
   color: white;
   padding: 10px 12px;
   border-radius: 12px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   margin-bottom: 0.75rem;
   transition: border-color 0.2s ease;
   appearance: none;
@@ -480,26 +412,22 @@ a[href="index.html"]:hover {
   padding-right: 36px;
   cursor: pointer;
 }
-
 .formulario_ejercicios form select:focus {
   outline: none;
   border-color: #00e676;
 }
-
 .formulario_ejercicios form select option {
   background-color: #1a1a1a;
   color: white;
   padding: 8px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
 }
-
 .presets-series {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin: 0.25rem 0 0.75rem;
 }
-
 .preset-series {
   background-color: #1a1a1a;
   border: 1px solid #00e676;
@@ -511,21 +439,17 @@ a[href="index.html"]:hover {
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-
 .preset-series:hover,
 .preset-series:focus-visible {
   background-color: #00e676;
   color: #0a0a0a;
 }
-
-/* ==================== CONTENEDOR DE SERIES ==================== */
 .contenedor_series {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   margin: 0.5rem 0 0.5rem 0;
 }
-
 .contenedor_series .serie-item {
   background-color: #121212;
   padding: 0.75rem;
@@ -533,10 +457,9 @@ a[href="index.html"]:hover {
   border: 1px solid #2c2c2c;
   list-style: none;
   color: #cccccc;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   animation: fadeIn 0.2s ease;
 }
-
 .contenedor_series .serie-item input[type="number"] {
   width: 80px;
   background-color: #1a1a1a;
@@ -544,34 +467,29 @@ a[href="index.html"]:hover {
   color: white;
   padding: 5px 5px;
   border-radius: 8px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   transition: border-color 0.2s ease;
   margin: 0.25rem 0;
 }
-
 .contenedor_series .serie-item input[type="number"]:focus {
   outline: none;
   border-color: #00e676;
 }
-
 .guardar-ejercicio_definitivo {
   background-color: #00e676;
   border: none;
   color: #0a0a0a;
   padding: 10px 20px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-weight: 600;
   border-radius: 40px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
-
 .guardar-ejercicio_definitivo:hover {
   background-color: #00c853;
   transform: scale(1.02);
 }
-
-/* ==================== ANIMACIONES ==================== */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -582,12 +500,9 @@ a[href="index.html"]:hover {
     transform: translateY(0);
   }
 }
-
 .nota_ejercicio:not(.oculto) {
   animation: fadeIn 0.3s ease;
 }
-
-/* ==================== ENLACE "IR ARRIBA" ==================== */
 a[href="#arriba"] {
   position: fixed;
   bottom: 2rem;
@@ -607,35 +522,27 @@ a[href="#arriba"] {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   z-index: 100;
 }
-
 a[href="#arriba"]:hover {
   background-color: #2a2a2a;
   border-color: #00e676;
   transform: scale(1.1);
 }
-
-/* Ancla #arriba */
 #arriba {
   scroll-margin-top: 2rem;
 }
-
-/* ==================== MEDIA QUERIES ==================== */
 @media (max-width: 550px) {
   body {
     padding: 1rem;
-    font-size: 16px; /* Mantener 16px en móvil también */
+    font-size: 16px;
   }
-  
   .entrenamiento {
     padding: 1rem;
   }
-
   .entrenamiento h3 {
     margin: -1rem -1rem 1rem;
     padding: 0.75rem 3rem 0.75rem 1rem;
     font-size: 1.1rem;
   }
-  
   .borrar-entrenamiento {
     top: 0.75rem;
     right: 0.75rem;
@@ -643,80 +550,65 @@ a[href="#arriba"]:hover {
     height: 28px;
     font-size: 1rem;
   }
-  
   .entrenamiento h3 {
     font-size: 1.1rem;
   }
-
   .titulo-entrenamiento {
     padding: 0.75rem 1rem;
   }
-
   .mostrar_ocultar_entrenamiento {
     width: 48px;
     height: 48px;
     margin-right: 3rem;
   }
-
   .contenido-entrenamiento {
     padding: 0.75rem 1rem 1rem;
   }
-  
   .borrar-ejercicio {
     width: 20px;
     height: 20px;
     font-size: 0.7rem;
   }
-  
   .mostrar_ejercicios ul > li {
     padding: 0.5rem;
     padding-right: 2rem;
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
   }
-  
   .nota_ejercicio {
     padding: 0.75rem;
   }
-  
   .nota_entreno {
     min-height: 60px;
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
     padding: 8px 10px;
   }
-  
   .nota_ejercicio p {
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
     padding: 0.5rem;
   }
-  
   .add_notas {
     padding: 8px 16px;
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
   }
-  
   .formulario_ejercicios form {
     padding: 0.75rem;
   }
-  
   .formulario_ejercicios form select {
     padding: 8px 10px;
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
   }
-  
   .contenedor_series .serie-item input[type="number"] {
     width: 60px;
     padding: 4px 8px;
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
   }
-  
   .add-ejercicio,
   .boton_ver_notas,
   .preset-series,
   .guardar-ejercicio_definitivo {
     padding: 6px 12px;
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
   }
-  
   a[href="#arriba"] {
     bottom: 1rem;
     right: 1rem;
