@@ -1,4 +1,4 @@
-<!-- Sección para generar prompts para ChatGPT -->
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,10 +9,10 @@
 </head>
 <body id="arriba">
     <h1>Generar Prompt para IA</h1>
-    
+
     <a href="index.html">Volver</a>
 
-    <!-- Instrucciones para el usuario -->
+
     <div class="instrucciones">
         <h2>📋 Instrucciones</h2>
         <p>Selecciona un entrenamiento para generar un prompt que podrás pegar directamente en ChatGPT o tu IA de confianza.</p>
@@ -29,16 +29,16 @@
         </div>
     </nav>
 
-    <!-- Selector de entrenamiento -->
+
     <div class="selector-entreno">
         <label for="selector-entrenamiento">Selecciona un entrenamiento</label>
         <select id="selector-entrenamiento">
             <option value="">-- Elige un entrenamiento --</option>
-            <!-- Los options se generarán dinámicamente con JS -->
+
         </select>
     </div>
 
-    <!-- Contenedor del prompt generado -->
+
     <div id="contenedor-prompt" class="oculto">
         <h3>🤖 Prompt generado</h3>
         <div class="prompt-generado">
@@ -48,7 +48,7 @@
         <div id="mensaje-copiado" class="mensaje-copiado oculto">✅ ¡Prompt copiado al portapapeles!</div>
     </div>
 
-    <!-- Botón para ir arriba -->
+
     <a href="#arriba">⬆️</a>
 
     <script src="db.js"></script>

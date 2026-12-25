@@ -1,4 +1,4 @@
-// LÓGICA PARA GENERAR EL PROMPT DE IA A PARTIR DE UN ENTRENAMIENTO
+
 
 const selector_entrenamiento = document.getElementById('selector-entrenamiento');
 const contenedor_prompt = document.getElementById('contenedor-prompt');
@@ -6,7 +6,7 @@ const texto_prompt = document.getElementById('texto-prompt');
 const boton_copiar = document.getElementById('copiar-prompt');
 const mensaje_copiado = document.getElementById('mensaje-copiado');
 
-// RELLENA EL SELECTOR CON TODOS LOS ENTRENAMIENTOS GUARDADOS
+
 async function cargarSelectorEntrenamientos() {
 
     const plantillas = await obtenerPlantillas();
@@ -19,7 +19,7 @@ async function cargarSelectorEntrenamientos() {
     });
 }
 
-// CONSTRUYE EL TEXTO DEL PROMPT A PARTIR DE UN ENTRENAMIENTO
+
 function generarPrompt(plantilla) {
 
     let detalleEjercicios = "";
@@ -34,23 +34,23 @@ function generarPrompt(plantilla) {
     let prompt = `Dame retroalimentación sobre mi entrenamiento en base al peso, número de repeticiones y aspectos de mejora en base a mi objetivo.\n\n`;
     prompt += `Entrenamiento: ${plantilla.nombre}\n`;
 
-    // prompt += `Fecha: ${plantilla.fecha}\n`;
 
-    // if (plantilla.nota) {
-    //     prompt += `Notas: ${plantilla.nota}\n`;
-    // }
+
+
+
+
 
     prompt += `Ejercicios:${detalleEjercicios}`;
 
     return prompt;
 }
 
-// AL ELEGIR UN ENTRENAMIENTO, SE GENERA Y MUESTRA SU PROMPT
+
 selector_entrenamiento.addEventListener('change', async () => {
 
     const idSeleccionado = selector_entrenamiento.value;
 
-    // SI SE VUELVE A LA OPCIÓN VACÍA, SE OCULTA EL PROMPT
+
     if (idSeleccionado === '') {
         contenedor_prompt.classList.add('oculto');
         return;
@@ -64,7 +64,7 @@ selector_entrenamiento.addEventListener('change', async () => {
     mensaje_copiado.classList.add('oculto');
 });
 
-// COPIA EL PROMPT AL PORTAPAPELES
+
 boton_copiar.addEventListener('click', async () => {
 
     await navigator.clipboard.writeText(texto_prompt.textContent);

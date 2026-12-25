@@ -2,37 +2,37 @@ const CACHE_NAME = "gym-tracker-v15";
 
 const ARCHIVOS_CACHE = [
     "./",
-    // INDEX
+
     "./index.html",
     "./index.js",
     "./estilos_index.css",
-    // SECCIÓN EJERCICIOS
+
     "./seccion_ejercicios.html",
     "./seccion_ejercicios.js",
     "./estilos_ejercicios.css",
-    // SECCIÓN ENTRENOS
+
     "./seccion_entrenos.html",
     "./seccion_entrenos.js",
     "./estilos_seccion_entrenos.css",
-    //SECCIÓN ESTADÍSTICAS
+
     "./seccion_estadisticas.html",
     "./seccion_estadisticas.js",
         "./estilos_estadisticas.css",
-        //SECCIÓN PREGUNTAR A UNA IA
+
         "./preguntar_ia.html",
         "./generar_prompt.js",
         "./estilos_prompt.css",
-// BASE DE DATOS
+
     "./db.js",
-    // MANIFEST
+
         "./manifest.json",
-        // MANUAL DE USUARIO
+
         "./manual_usuario.html",
-        //SECCIÓN PLANTILLAS
+
         "seccion_plantillas.html",
         "seccion_plantillas.js",
         "estilos_seccion_plantillas.css",
-// Multimedia de ejercicios
+
 "ejercicios_predeterminados/press_banca.jpeg",
 "ejercicios_predeterminados/banca_inclinada.webp",
 "ejercicios_predeterminados/press_militar.webp",
@@ -57,7 +57,7 @@ const ARCHIVOS_CACHE = [
 "ejercicios_predeterminados/Machine-Fly-resized.webp"
 ];
 
-// INSTALACIÓN DEL SERVICE WORKER
+
 self.addEventListener("install", evento => {
 
     self.skipWaiting();
@@ -70,7 +70,7 @@ self.addEventListener("install", evento => {
     );
 });
 
-// ACTIVACIÓN DEL SERVICE WORKER
+
 self.addEventListener("activate", evento => {
     evento.waitUntil(
         caches.keys().then(nombres => {
@@ -83,7 +83,7 @@ self.addEventListener("activate", evento => {
     );
 });
 
-// INTERCEPTAR PETICIONES
+
 self.addEventListener("fetch", evento => {
     evento.respondWith(
         caches.match(evento.request)

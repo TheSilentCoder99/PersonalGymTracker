@@ -28,24 +28,15 @@ function escaparTextoHtml(texto) {
 async function pintarEntrenamientos() {
 
     let htmlEntrenos = "";
-
-    // GUARDO TODOS LOS ENTRENAMIENTOS
     let All_entrenamientos = await obtenerEntrenamientos();
     const nombresCatalogo = [...new Set(
         EjerciciosTotales
             .map(ejercicio => ejercicio.nombre)
             .filter(nombre => typeof nombre === 'string' && nombre.trim())
     )];
-
-    // DE CADA ENTRENAMIENTO, PINTO SU HTML EN EL DIV QUE LOS CONTIENE
     All_entrenamientos.forEach(este_entreno => {
-
-        // CONSTRUYO LA LISTA DE EJERCICIOS DE ESTE ENTRENO
         let htmlEjercicios = "";
-
-        // ACCEDO AL ARRAY DE EJERCICIOS DEL ENTRENAMIENTO QUE SE ESTÉ RECORRIENDO EN ESE MOMENTO
         este_entreno.ejercicios.forEach(ejercicio => {
-            // ACCEDO AL ARRAY DE SERIES DEL EJERCICIO QUE SE ESTÉ RECORRIENDO EN ESE MOMENTO
             let htmlSeries = "";
             ejercicio.series.forEach(serie => {
                 htmlSeries += `
@@ -60,8 +51,6 @@ async function pintarEntrenamientos() {
                     ${escaparTextoHtml(nombre)}
                 </option>
             `).join('');
-
-            // CONSTRUYO EL HTML QUE SE MOSTRARÁ FINALMENTE AL USUARIO ACCEDIENDO AL NOMBRE DEL EJERCICIO (PRIMER FOR-EACH HIJO) Y AÑADIENDO EL HTML CONSTRUIDO DE SERIES(EN EL FOR-EACH NIETO)
             htmlEjercicios += `
     <li>
         <button class="borrar-ejercicio" data-id="${ejercicio.id}" data-entreno="${este_entreno.id}">x</button>
@@ -73,8 +62,6 @@ async function pintarEntrenamientos() {
     </li>`;
 
         });
-
-        // CONSTRUYO UI FINAL
         htmlEntrenos += `
             <div class="entrenamiento">
 
@@ -111,13 +98,13 @@ async function pintarEntrenamientos() {
                 <div class="mostrar_ejercicios">
                     <ul>${htmlEjercicios}</ul>
                     </div>
-                    
+
                      <button type="button" class="boton_ver_notas">
              Ver notas
              </button>
 
                         <div class="nota_ejercicio oculto">
-                        
+
                         <textArea class="nota_entreno" maxlength="1000"></textArea>
 
                         <div>
@@ -134,8 +121,6 @@ async function pintarEntrenamientos() {
 
         `;
     });
-
-    // PINTO LOS ENTRENAMIENTOS EN EL HTML
     const contenedor_entrenos = document.getElementById('All-entrenos');
     contenedor_entrenos.innerHTML = htmlEntrenos;
 
@@ -260,17 +245,11 @@ async function pintarEntrenamientos() {
 
         })
     });
-
-    // ATRAPO TODOS LOS BOTONES DE BORRADO QUE SE GENERAN EN EL INNER HTML
     const botones_borrar = document.querySelectorAll('.borrar-entrenamiento');
-
-    // A CADA BOTÓN LE ASIGNO UN EVENTO PARA QUE BORREN A SU CONTENEDOR ASÍ EL BORRADO SE VE EN TIEMPO REAL
     botones_borrar.forEach(boton_borrar => {
         boton_borrar.addEventListener('click', async () => {
 
             const idDelEntreno = Number(boton_borrar.dataset.id);
-
-            // PARA QUE EL BORRADO NO SEA BRUSCO, SE PIDE CONFIRMACIÓN AL USUARIO
             let resultado_borrado = confirm('¿Quieres borrar este entrenamiento?');
 
             if (resultado_borrado) {
@@ -279,8 +258,6 @@ async function pintarEntrenamientos() {
             }
         });
     });
-
-    // ATRAPO TODOS LOS BOTONES DE AÑADIR EJERCICIO QUE SE GENERAN EN EL INNER HTML
 const botones_add_ejercicio = document.querySelectorAll('.add-ejercicio');
 
 botones_add_ejercicio.forEach(boton_add_ejercicio => {
@@ -291,9 +268,6 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
         await cargarEjercicios();
 
         let contenedor_formulario_a_rellenar = boton_add_ejercicio.nextElementSibling;
-
-
-        // SOLO RELLENA EL FORMULARIO LA PRIMERA VEZ
         if (contenedor_formulario_a_rellenar.innerHTML.trim() === '') {
 
 
@@ -306,7 +280,7 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
                 <form action="">
                     <label for="nombre_ejercicio">Nombre</label>
                     <br>
-                   
+
                     <select name="nombre_ejercicio" id="nombre_ejercicio">
                         ${acordeon_ejercicios}
                     </select>
@@ -461,8 +435,6 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
 
     });
 });
-
-    // BOTÓN PARA MOSTRAR U OCULTAR LAS NOTAS
     let botones_ver_notas = document.querySelectorAll('.boton_ver_notas');
     botones_ver_notas.forEach(ver_notas => {
         ver_notas.addEventListener('click', () => {
@@ -471,8 +443,6 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
 
         });
     });
-
-    // Desplegable del entrenamiento, con el mismo comportamiento que las rutinas
     const botones_mostrar_entrenamiento = document.querySelectorAll('.mostrar_ocultar_entrenamiento');
     botones_mostrar_entrenamiento.forEach(boton_mostrar => {
         boton_mostrar.addEventListener('click', () => {
@@ -508,23 +478,17 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
             }
         });
     });
-
-    // BOTÓN PARA GUARDAR UN ENTRENAMIENTO COMO PLANTILLA
     const botones_guardar_plantilla = document.querySelectorAll('.guardar-como-plantilla');
     botones_guardar_plantilla.forEach(boton_plantilla => {
         boton_plantilla.addEventListener('click', async () => {
- 
+
             const idEntrenamiento = Number(boton_plantilla.dataset.id);
- 
-            // OBTENGO EL ENTRENAMIENTO COMPLETO Y ACTUALIZADO DE LA BD
             const entreno = await ObtenerEntreno(idEntrenamiento);
 
             if(entreno.ejercicios < 1){
                 alert('Esta plantilla está vacía. Debes definir los ejercicios para poder guardarla.');
                 return;
             }
- 
-            // CONSTRUYO LA PLANTILLA A PARTIR DE LOS EJERCICIOS DEL ENTRENAMIENTO (NOMBRE + SERIES CON KG Y REPS)
             const plantilla = {
                 id: Date.now(),
                 nombre: entreno.nombre,
@@ -533,9 +497,9 @@ botones_add_ejercicio.forEach(boton_add_ejercicio => {
                     series: ejercicio.series
                 }))
             };
- 
+
             await guardarPlantilla(plantilla);
- 
+
             alert('¡Plantilla guardada!');
         });
     });

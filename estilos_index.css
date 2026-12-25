@@ -3,7 +3,6 @@
   padding: 0;
   box-sizing: border-box;
 }
-
 .footer {
   margin-top: 3rem;
   padding: 1rem 0;
@@ -11,19 +10,16 @@
   color: #666666;
   font-size: 0.85rem;
 }
-
 .footer .footer-license {
   font-size: 0.75rem;
   color: #555555;
   font-style: italic;
 }
-
 @media (max-width: 550px) {
   .footer {
     font-size: 0.75rem;
   }
 }
-
 body {
   background-color: #0a0a0a;
   color: #ffffff;
@@ -31,10 +27,8 @@ body {
   padding: 2rem 1.5rem;
   max-width: 700px;
   margin: 0 auto;
-  font-size: 16px; /* Tamaño base para todo el body */
+  font-size: 16px;
 }
-
-/* Títulos en verde */
 h1 {
   color: #00e676;
   font-size: 2rem;
@@ -44,20 +38,16 @@ h1 {
   margin-bottom: 1.5rem;
   text-align: left;
 }
-
 h3 {
   color: #00e676;
   font-size: 1.2rem;
   font-weight: 600;
   margin-bottom: 1rem;
 }
-
 h4 {
   color: #00e676;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
 }
-
-/* Efecto tarjeta para la semana actual */
 #semana-actual {
   background-color: #121212;
   border-radius: 24px;
@@ -67,27 +57,22 @@ h4 {
   border: 1px solid #2c2c2c;
   transition: border-color 0.2s ease;
 }
-
 #semana-actual:hover {
   border-color: #00e676;
 }
-
-/* Estilos del formulario dentro de la tarjeta */
 #semana-actual form {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
-
 #semana-actual label {
   color: #cccccc;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-weight: 500;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
-
 #semana-actual input[type="text"],
 #semana-actual input[type="date"] {
   width: 100%;
@@ -96,27 +81,23 @@ h4 {
   color: white;
   padding: 10px 12px;
   border-radius: 12px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   transition: border-color 0.2s ease;
 }
-
 #semana-actual input[type="text"]:focus,
 #semana-actual input[type="date"]:focus {
   outline: none;
   border-color: #00e676;
 }
-
 #semana-actual input[type="date"] {
   color-scheme: dark;
 }
-
-/* Botón Guardar */
 #crear-entrenamiento {
   background-color: #00e676;
   border: none;
   color: #0a0a0a;
   padding: 12px 24px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-weight: 600;
   border-radius: 40px;
   cursor: pointer;
@@ -124,40 +105,33 @@ h4 {
   margin-top: 0.5rem;
   width: 100%;
 }
-
 #crear-entrenamiento:hover {
   background-color: #00c853;
   transform: scale(1.01);
 }
-
-/* Botones con estilo oscuro */
 #botones-nav {
   display: flex;
   flex-direction: column;
   gap: 12px;
   margin: 2rem 0;
 }
-
 .boton-nav {
   background-color: #1f1f1f;
   border: 1px solid #333;
   color: white;
   padding: 14px 20px;
-  font-size: 1rem; /* 16px */
+  font-size: 1rem;
   font-weight: 600;
   border-radius: 60px;
   cursor: pointer;
   transition: all 0.2s ease;
   text-align: center;
 }
-
 .boton-nav:hover {
   background-color: #2a2a2a;
   border-color: #00e676;
   color: #00e676;
 }
-
-/* Frase aleatoria abajo */
 #frase_aleatoria {
   text-align: center;
   font-style: italic;
@@ -167,57 +141,44 @@ h4 {
   padding-top: 1rem;
   border-top: 1px solid #2c2c2c;
 }
-
-/* Media query para móviles */
 @media (max-width: 550px) {
   body {
     padding: 1rem;
-    font-size: 16px; /* Mantener 16px en móvil también */
+    font-size: 16px;
   }
-  
   #semana-actual {
     padding: 1rem;
   }
-  
   h1 {
     font-size: 1.7rem;
     padding-left: 0.75rem;
   }
-  
   h3 {
     font-size: 1.1rem;
   }
-  
   h4 {
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
   }
-  
   #semana-actual label {
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
   }
-  
-  /* Asegurar que ambos inputs tengan el mismo tamaño y no se desborden */
   #semana-actual input[type="text"],
   #semana-actual input[type="date"] {
     width: 100%;
-    min-width: 0; /* Permite que el input se reduzca */
+    min-width: 0;
     padding: 10px 12px;
-    font-size: 16px; /* Previene zoom en iOS */
+    font-size: 16px;
     box-sizing: border-box;
   }
-  
   #crear-entrenamiento {
     padding: 10px 20px;
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
   }
-  
   .boton-nav {
-    font-size: 1rem; /* 16px */
+    font-size: 1rem;
   }
-  
-  /* Frase más grande en móvil */
   #frase_aleatoria {
-    font-size: 1.5rem; /* Aumentado de 1rem a 1.5rem */
+    font-size: 1.5rem;
     line-height: 1.4;
     padding: 0.5rem;
   }
